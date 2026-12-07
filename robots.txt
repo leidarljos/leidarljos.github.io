@@ -1,0 +1,6 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# Markdown index: https://leidarljos.github.io/llms.txt
+Sitemap: https://leidarljos.github.io/sitemap.xml

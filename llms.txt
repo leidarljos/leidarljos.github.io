@@ -1,0 +1,37 @@
+# leidarljos
+
+> Five-habitat memory, dependency-graph issue tracking, sealed evidence, consensus voting, and argv policy enforcement for software seats.
+
+## Site pages
+
+- [About](https://leidarljos.github.io/docs/about/)
+- [Alternatives and comparisons](https://leidarljos.github.io/docs/alternatives/)
+- [Compare](https://leidarljos.github.io/docs/compare/)
+- [Crate docs](https://leidarljos.github.io/docs/habitats/)
+- [Harnesses](https://leidarljos.github.io/docs/harnesses/)
+- [Sit with ljos](https://leidarljos.github.io/docs/)
+- [The island](https://leidarljos.github.io/docs/island/)
+- [Policy](https://leidarljos.github.io/docs/policy/)
+- [Privacy-of-write](https://leidarljos.github.io/docs/privacy/)
+- [Reference](https://leidarljos.github.io/docs/reference/)
+- [Search](https://leidarljos.github.io/docs/search/)
+- [Sit and finish](https://leidarljos.github.io/docs/sit/)
+- [First write](https://leidarljos.github.io/docs/start/)
+- [The pin is an accession.](https://leidarljos.github.io/handbook/accession.html)
+- [The settle is the consensus.](https://leidarljos.github.io/handbook/agreement.html)
+- [A check is the argv verdict.](https://leidarljos.github.io/handbook/argv.html)
+- [Overflow is an error.](https://leidarljos.github.io/handbook/cards.html)
+- [Citing a deed names it; the bytes stay in deedar.](https://leidarljos.github.io/handbook/)
+- [The ticket stays open.](https://leidarljos.github.io/handbook/session.html)
+- [Remember is a speech act.](https://leidarljos.github.io/handbook/write.html)
+- [Write one claim. Search it back.](https://leidarljos.github.io/)
+
+## Crate documentation
+
+- [ljos](https://leidarljos.github.io/ljos/): Seat orchestrator and CLI/MCP surface
+- [packset](https://leidarljos.github.io/packset/): Standing memory packs and retrieval
+- [deedar](https://leidarljos.github.io/deedar/): Content-addressed evidence and frozen accessions
+- [vissue](https://leidarljos.github.io/vissue/): Org-mode dependency-graph issue tracker
+- [claimdag](https://leidarljos.github.io/claimdag/): Session claim DAG
+- [consensus](https://leidarljos.github.io/consensus/): DeGroot/Seldon trust-weighted consensus
+- [ljos-policyd](https://leidarljos.github.io/ljos-policyd/): Argv policy gate
