@@ -1,0 +1,26 @@
+# Leiðarljós
+
+> Seat protocol and tools for coding-agent memory, provenance, issue tracking, claims, policy, and consensus.
+
+## Core Pages
+
+- [Home](https://leidarljos.github.io/): Overview and quickstart
+- [Start](https://leidarljos.github.io/start/): Getting started with `ljos`
+- [Docs](https://leidarljos.github.io/docs/): Documentation index
+- [Handbook](https://leidarljos.github.io/handbook/): Operator and seat handbook
+- [Tutorial](https://leidarljos.github.io/tutorial/): Step-by-step walkthrough
+- [How-to](https://leidarljos.github.io/howto/): Task guides
+- [Reference](https://leidarljos.github.io/reference/): CLI and configuration reference
+- [Compare](https://leidarljos.github.io/compare/): Comparison with adjacent tools
+- [Sitemap](https://leidarljos.github.io/sitemap.xml): XML sitemap
+
+## Ecosystem Components
+
+- [ljos](https://leidarljos.github.io/ljos/): Unified seat CLI and MCP server
+- [vissue](https://leidarljos.github.io/vissue/): Org-mode issue tracker with dependency graphs and votes
+- [packset](https://leidarljos.github.io/packset/): Local semantic memory pack and recall daemon
+- [deedar](https://leidarljos.github.io/deedar/): Signed provenance and artifact deed store
+- [claimdag](https://leidarljos.github.io/claimdag/): Dependency-aware claim graph for concurrent seats
+- [consensus](https://leidarljos.github.io/consensus/): Weighted ballot settlement, trust calibration, and panels
+- [ljos-policyd](https://leidarljos.github.io/ljos-policyd/): Command guard and seat policy daemon
+- [GitHub Organization](https://github.com/leidarljos)
