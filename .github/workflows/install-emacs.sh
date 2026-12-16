@@ -28,9 +28,10 @@ engrave_sha="cae1c75df6cc25515c39cceb9e9b12eb30f9be56bb851440c34da4104ce7855a"
 
 # GNU ELPA Org 9.8.10 (needs Emacs 28.2). Measured on Emacs 29.3 against
 # the committed handbook: aside from the export minute and the random
-# headline ids, the rebuild is byte-identical.
-org_url="https://elpa.gnu.org/packages/org-9.8.10.tar"
-org_sha="890a9dd5c4f1d279f6ed0b3d10670d796aaccb7fdc71a2a665cd153bec463f1d"
+# headline ids, the rebuild is byte-identical. Superseded GNU ELPA releases
+# are served as .tar.lz archives.
+org_url="https://elpa.gnu.org/packages/org-9.8.10.tar.lz"
+org_sha="a2e616425a7e09355a6fdc2abb58da54222c721257425cf96ede30007a573821"
 
 cache="${XDG_CACHE_HOME:-${HOME}/.cache}/ljos-handbook-emacs"
 emacsd="${cache}/emacsd"
@@ -61,6 +62,10 @@ if ! command -v curl >/dev/null 2>&1; then
   apt_install ca-certificates curl
 fi
 
+if ! command -v lzip >/dev/null 2>&1; then
+  apt_install lzip
+fi
+
 fetch() {
   local url="$1" sha="$2" dest="$3"
   if [ ! -f "${dest}" ] || ! echo "${sha}  ${dest}" | sha256sum -c - >/dev/null 2>&1; then
@@ -79,7 +84,10 @@ place() {
   fi
   rm -rf "${final:?}" "${parent:?}/${top:?}"
   mkdir -p "${parent}"
-  tar -C "${parent}" -xf "${tarfile}"
+  case "${tarfile}" in
+    *.tar.lz) tar --lzip -C "${parent}" -xf "${tarfile}" ;;
+    *) tar -C "${parent}" -xf "${tarfile}" ;;
+  esac
   if [ "${parent:?}/${top:?}" != "${final:?}" ]; then
     rm -rf "${final:?}"
     mv "${parent:?}/${top:?}" "${final:?}"
@@ -89,14 +97,14 @@ place() {
 
 fetch "${htmlize_url}" "${htmlize_sha}" "${cache}/tarballs/htmlize-20250724.1703.tar"
 fetch "${engrave_url}" "${engrave_sha}" "${cache}/tarballs/engrave-faces-0.3.1.tar"
-fetch "${org_url}" "${org_sha}" "${cache}/tarballs/org-9.8.10.tar"
+fetch "${org_url}" "${org_sha}" "${cache}/tarballs/org-9.8.10.tar.lz"
 
 place htmlize "${htmlize_sha}" "${cache}/tarballs/htmlize-20250724.1703.tar" \
   "${emacsd}/elpa" "htmlize-20250724.1703" "${emacsd}/elpa/htmlize-20250724.1703"
 place engrave "${engrave_sha}" "${cache}/tarballs/engrave-faces-0.3.1.tar" \
   "${emacsd}/.local/straight/repos" "engrave-faces-0.3.1" \
   "${emacsd}/.local/straight/repos/engrave-faces"
-place org "${org_sha}" "${cache}/tarballs/org-9.8.10.tar" \
+place org "${org_sha}" "${cache}/tarballs/org-9.8.10.tar.lz" \
   "${emacsd}" "org-9.8.10" "${emacsd}/org-9.8.10"
 
 system_emacs="$(PATH="/usr/bin:/bin" command -v emacs)"
