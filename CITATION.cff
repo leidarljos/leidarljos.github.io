@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+title: leidarljos.github.io
+version: "0.1.1"
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/leidarljos/leidarljos.github.io"
+url: "https://leidarljos.github.io/"
+authors:
+  - family-names: Goswami
+    given-names: Rohit
+    orcid: "https://orcid.org/0000-0002-2393-8056"
+abstract: Documentation site and Org-mode handbook for the leidarljos ecosystem.
