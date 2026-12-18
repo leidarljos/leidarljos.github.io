@@ -22,7 +22,8 @@
 - [deedar](https://leidarljos.github.io/deedar/): Signed provenance and artifact deed store
 - [claimdag](https://leidarljos.github.io/claimdag/): Dependency-aware claim graph for concurrent seats
 - [consensus](https://leidarljos.github.io/consensus/): Weighted ballot settlement, trust calibration, and panels
-- [ljos-policyd](https://leidarljos.github.io/ljos-policyd/): Command guard and seat policy daemon
+- [ljos-policyd](https://leidarljos.github.io/ljos-policyd/): Argv law. Prints a verdict and never runs the command
+- [phronesis](https://github.com/leidarljos/phronesis): In-process policy library the seat links for Cap'n shell, path, and seat checks
 - [wavesched](https://github.com/leidarljos/wavesched): Zero-dependency deterministic wave, shard, CPM, and resource-conflict scheduler
 - [kitline](https://github.com/leidarljos/kitline): Git patch-kit bundling, grading, and triage tool
 - [GitHub Organization](https://github.com/leidarljos)

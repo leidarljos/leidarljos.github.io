@@ -15,4 +15,8 @@ allow = [
     "chatgpt",
     "~/.codex/",
     "~/.claude/",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "OpenAI",
+    "openai",
 ]
