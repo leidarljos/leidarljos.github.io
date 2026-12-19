@@ -229,7 +229,7 @@ $ ljos onboard --harness aider
 aider. Onboard writes the skill as ~/.aider/ljos-conventions.md and names that file in the read: list of ~/.aider.conf.yml. aider has no MCP client and no tool hook, so the conventions ask it to run ljos policy --fail-on-deny -- CMD before a command.
 </pre>
         <h2>The two verbs an agent runs</h2>
-<pre>ljos sitting &lt;issue&gt;                      # doctor, cards, due, island, recall, timeline, claim
+<pre>ljos sitting &lt;issue&gt;                      # blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline
 ljos finish &lt;issue&gt; --lesson "..." [--outcome &lt;option&gt;]   # remember, fire, complete, learn</pre>
         <p>One verb opens a sitting in the protocol's order and stops at the first store that does not answer. One closes it. The loop that makes the seat a memory runs every time. It does not wait for someone to remember the steps.</p>
         <h2>Cite a deed on a ticket</h2>

@@ -167,6 +167,19 @@ class Meta(unittest.TestCase):
             self.assertEqual(head.og_image, [OG_IMAGE], rel)
         self.assertGreater(seen, 0)
 
+    def test_canonicals_are_absolute(self) -> None:
+        seen = 0
+        for path in pages():
+            head = Head()
+            head.feed(path.read_text(encoding="utf-8"))
+            if not head.canonical:
+                continue
+            seen += 1
+            rel = path.relative_to(ROOT).as_posix()
+            self.assertEqual(len(head.canonical), 1, rel)
+            self.assertTrue(head.canonical[0].startswith(ORIGIN + "/"), rel)
+        self.assertGreater(seen, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,18 +12,37 @@
 - [How-to](https://leidarljos.github.io/howto/): Task guides
 - [Reference](https://leidarljos.github.io/reference/): CLI and configuration reference
 - [Compare](https://leidarljos.github.io/compare/): Comparison with adjacent tools
+- [Sit](https://leidarljos.github.io/docs/sit/): Open a sitting and finish it
+- [Policy](https://leidarljos.github.io/docs/policy/): Argv law and the force-push ask
+- [Privacy](https://leidarljos.github.io/docs/privacy/): What leaves the machine
+- [Harnesses](https://leidarljos.github.io/docs/harnesses/): Agent runners `ljos onboard` installs
+- [Crates](https://leidarljos.github.io/docs/habitats/): One page per store, with current tags
+- [Search](https://leidarljos.github.io/docs/search/): Search this site
 - [Sitemap](https://leidarljos.github.io/sitemap.xml): XML sitemap
+
+## Current tags
+
+- ljos v1.4.0
+- vissue v0.28.4
+- packset v0.20.0
+- claimdag v0.12.0
+- consensus v0.12.0
+- deedar v0.9.0
+- kitline v0.6.0
+- ljos-policyd v0.10.0
+- phronesis v0.3.3
+- wavesched v0.2.0
 
 ## Ecosystem Components
 
-- [ljos](https://leidarljos.github.io/ljos/): Unified seat CLI and MCP server
-- [vissue](https://leidarljos.github.io/vissue/): Org-mode issue tracker with dependency graphs and votes
-- [packset](https://leidarljos.github.io/packset/): Local semantic memory pack and recall daemon
-- [deedar](https://leidarljos.github.io/deedar/): Signed provenance and artifact deed store
-- [claimdag](https://leidarljos.github.io/claimdag/): Dependency-aware claim graph for concurrent seats
-- [consensus](https://leidarljos.github.io/consensus/): Weighted ballot settlement, trust calibration, and panels
-- [ljos-policyd](https://leidarljos.github.io/ljos-policyd/): Argv law. Prints a verdict and never runs the command
-- [phronesis](https://github.com/leidarljos/phronesis): In-process policy library the seat links for Cap'n shell, path, and seat checks
-- [wavesched](https://github.com/leidarljos/wavesched): Zero-dependency deterministic wave, shard, CPM, and resource-conflict scheduler
-- [kitline](https://github.com/leidarljos/kitline): Git patch-kit bundling, grading, and triage tool
+- [ljos v1.4.0](https://leidarljos.github.io/ljos/): Unified seat CLI and MCP server
+- [vissue v0.28.4](https://leidarljos.github.io/vissue/): Org-mode issue tracker with dependency graphs and votes
+- [packset v0.20.0](https://leidarljos.github.io/packset/): Local semantic memory pack and recall daemon
+- [deedar v0.9.0](https://leidarljos.github.io/deedar/): Signed provenance and artifact deed store
+- [claimdag v0.12.0](https://leidarljos.github.io/claimdag/): Dependency-aware claim graph for concurrent seats
+- [consensus v0.12.0](https://leidarljos.github.io/consensus/): Weighted ballot settlement, trust calibration, and panels
+- [ljos-policyd v0.10.0](https://leidarljos.github.io/ljos-policyd/): Argv law. Prints a verdict and never runs the command
+- [phronesis v0.3.3](https://github.com/leidarljos/phronesis): In-process policy library the seat links for Cap'n shell, path, and seat checks
+- [wavesched v0.2.0](https://github.com/leidarljos/wavesched): Zero-dependency deterministic wave, shard, CPM, and resource-conflict scheduler
+- [kitline v0.6.0](https://github.com/leidarljos/kitline): Git patch-kit bundling, grading, and triage tool
 - [GitHub Organization](https://github.com/leidarljos)

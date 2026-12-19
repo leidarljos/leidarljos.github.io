@@ -8,7 +8,7 @@ contract, and the failure that looks like success.
 - cards :: What the human froze. Read-only.
 - packset :: Standing knowledge. Written only on =Remember:= / =Prefer:=.
 - deedar :: Frozen product. Opened by accession.
-- vissue :: The graph and the agreement. Docs: [[https://leidarljos.github.io/vissue][vissue.rgoswami.me]].
+- vissue :: The graph and the agreement. Docs: [[https://leidarljos.github.io/vissue][vissue]].
 - claimdag :: Work for this sitting. The ticket stays open until vissue closes it.
 - policyd :: Argv law is the command-line verdict. =ljos policy= prints the line.
   =ljos-policyd= is the TCB when it is on =PATH= or =POLICYD_BIN=.

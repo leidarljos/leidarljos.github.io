@@ -27,12 +27,14 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
     "name": "Leiðarljós",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Cross-platform",
+    "softwareVersion": "1.4.0",
     "url": "https://leidarljos.github.io/",
-    "codeRepository": "https://github.com/leidarljos",
+    "codeRepository": "https://github.com/leidarljos/ljos",
+    "programmingLanguage": "Rust",
     "description": "ljos writes one claim, then searches that claim back. At session end it keeps up to five sentences from the transcript.",
     "author": {
       "@type": "Person",
@@ -98,16 +100,16 @@
             </div>
           </div>
           <pre class="term-body" id="term-out" role="tabpanel">$ ljos sitting demo-k29f --verbose
+== blockers
+== reclaim
+== claim
 == doctor
 == cards
 == due
 == island
-== blockers
 == playbook
 == recall
 == timeline
-== reclaim
-== claim
 gen=2</pre>
         </div>
         <div class="install" aria-label="Install">
@@ -151,7 +153,7 @@ ljos search fuse</pre>
             <li>
               <span class="n">01</span>
               <h3>Sit</h3>
-              <p><code>ljos sitting ID</code> opens the ticket: doctor, cards, due, island, blockers, playbook, recall, timeline, reclaim, then the claim. It records the claim and labels it <code>children-open</code> when the ticket has open blockers.</p>
+              <p><code>ljos sitting ID</code> opens the ticket: blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline. Open blockers are labelled <code>blocked-by:</code> and the sitting continues. <code>children-open</code> is a <code>finish --close</code> refusal while a child ticket is still open.</p>
             </li>
             <li>
               <span class="n">02</span>
@@ -233,7 +235,7 @@ ljos search fuse</pre>
       <section class="band" aria-labelledby="crates-h">
         <p class="kicker">Contents</p>
         <h2 id="crates-h">Each store has its own site.</h2>
-        <p>This page teaches sitting. Those pages teach the crate. Org plus Sphinx, the same shape as <a href="https://leidarljos.github.io/vissue/">vissue</a>.</p>
+        <p>This page teaches sitting. Those pages teach the crate. Org plus Sphinx, the same shape as <a href="https://leidarljos.github.io/vissue/">vissue</a>. The seat release is ljos v1.4.0. Other current tags are on <a href="/docs/habitats/">Crates</a>.</p>
         <ul class="crate-index">
           <li><a href="https://leidarljos.github.io/ljos/"><img src="/marks/ljos.svg" alt=""><strong>ljos</strong><span>What does this seat do next?</span><em>I</em></a></li>
           <li><a href="https://leidarljos.github.io/packset/"><img src="/marks/packset.svg" alt=""><strong>packset</strong><span>What does this seat know, standing?</span><em>II</em></a></li>
@@ -266,7 +268,7 @@ ljos search fuse</pre>
     (function () {
       var scenes = [
         { cmd: "ljos sitting demo-k29f --verbose",
-          out: "== doctor\n== cards\n== due\n== island\n== blockers\n== playbook\n== recall\n== timeline\n== reclaim\n== claim\ngen=2" },
+          out: "== blockers\n== reclaim\n== claim\n== doctor\n== cards\n== due\n== island\n== playbook\n== recall\n== timeline\ngen=2" },
         { cmd: "ljos remember \"the default fuse is CombMNZ\"",
           out: "8e3e78270cd4…\tlesson\tdue 2026-10-10T21:56:09Z\tthe default fuse is CombMNZ\nstanding: the hook shows it from the next prompt it bears on" },
         { cmd: "ljos policy -- git push --force",

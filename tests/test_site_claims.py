@@ -18,17 +18,31 @@ CARGO = (
     "cargo install --locked ljos packset vissue-cli vissue-mcp deedar-cli"
     " claimdag-cli ljos-policyd ljos-consensus"
 )
+# Print order of required sections in ljos v1.4.0 `SITTING_SECTIONS`.
+# sync, workflow and panel are optional and stay out of the specimen.
 SITTING = (
+    "== blockers",
+    "== reclaim",
+    "== claim",
     "== doctor",
     "== cards",
     "== due",
     "== island",
-    "== blockers",
     "== playbook",
     "== recall",
     "== timeline",
-    "== reclaim",
-    "== claim",
+)
+CURRENT_TAGS = (
+    "ljos v1.4.0",
+    "vissue v0.28.4",
+    "packset v0.20.0",
+    "claimdag v0.12.0",
+    "consensus v0.12.0",
+    "deedar v0.9.0",
+    "kitline v0.6.0",
+    "ljos-policyd v0.10.0",
+    "phronesis v0.3.3",
+    "wavesched v0.2.0",
 )
 ASK = (
     "ask: a force push rewrites shared history; the agent asks you first"
@@ -63,7 +77,8 @@ class SiteClaims(unittest.TestCase):
         self.assertEqual(positions, sorted(positions))
         self.assertNotIn("== sync", scene)
         sit = page("docs/sit/index.html")
-        self.assertIn("reclaim, then the claim", sit)
+        self.assertIn("blockers, reclaim, claim, doctor", sit)
+        self.assertNotIn("reclaim, then the claim", sit)
         self.assertIn("A repository with no such file says nothing about sync", sit)
         self.assertNotIn("doctor, sync, cards", sit)
 
@@ -223,6 +238,28 @@ class SiteClaims(unittest.TestCase):
         self.assertNotIn("plus opencode and agy", text)
         self.assertIn("UserPromptSubmit and SessionEnd", text)
         self.assertIn(r'env_vars = [\"XDG_RUNTIME_DIR\"]', text)
+
+    def test_current_tags_are_published(self) -> None:
+        habitats = page("docs/habitats/index.html")
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        home = page("index.html")
+        self.assertIn("ljos v1.4.0", home)
+        self.assertIn('"softwareVersion": "1.4.0"', home)
+        self.assertIn('"codeRepository": "https://github.com/leidarljos/ljos"', home)
+        self.assertIn("SoftwareSourceCode", home)
+        for token in CURRENT_TAGS:
+            self.assertIn(token, habitats, token)
+            self.assertIn(token, llms, token)
+
+    def test_blocker_label_is_not_children_open(self) -> None:
+        index = page("index.html")
+        self.assertIn("blocked-by:", index)
+        self.assertIn("children-open", index)
+        self.assertIn("finish --close", index)
+        self.assertNotIn("labels it children-open", index)
+        self.assertNotIn("vissue.rgoswami.me", index)
+        for rel in ("handbook/index.html", "handbook/session.html", "tracker/index.html"):
+            self.assertNotIn("vissue.rgoswami.me", page(rel), rel)
 
 
 # (name, ljos source). Relay runners cite runner_hooks.rs, which writes
