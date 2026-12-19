@@ -103,14 +103,14 @@
 == blockers
 == reclaim
 == claim
+gen=2
 == doctor
 == cards
 == due
 == island
 == playbook
 == recall
-== timeline
-gen=2</pre>
+== timeline</pre>
         </div>
         <div class="install" aria-label="Install">
           <header>
@@ -268,7 +268,7 @@ ljos search fuse</pre>
     (function () {
       var scenes = [
         { cmd: "ljos sitting demo-k29f --verbose",
-          out: "== blockers\n== reclaim\n== claim\n== doctor\n== cards\n== due\n== island\n== playbook\n== recall\n== timeline\ngen=2" },
+          out: "== blockers\n== reclaim\n== claim\ngen=2\n== doctor\n== cards\n== due\n== island\n== playbook\n== recall\n== timeline" },
         { cmd: "ljos remember \"the default fuse is CombMNZ\"",
           out: "8e3e78270cd4…\tlesson\tdue 2026-10-10T21:56:09Z\tthe default fuse is CombMNZ\nstanding: the hook shows it from the next prompt it bears on" },
         { cmd: "ljos policy -- git push --force",

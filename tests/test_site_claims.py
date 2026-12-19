@@ -71,16 +71,36 @@ class SiteClaims(unittest.TestCase):
 
     def test_verbose_sitting_order(self) -> None:
         index = page("index.html")
-        self.assertEqual(index.count("ljos sitting demo-k29f --verbose"), 2)
-        scene = index.split("ljos sitting demo-k29f --verbose", 1)[1].split("gen=2", 1)[0]
+        parts = index.split("ljos sitting demo-k29f --verbose")
+        self.assertEqual(len(parts), 3)
+        # The static pre uses real newlines. The scene string stores JS \n.
+        # ljos v1.4.0 prints gen=2 on the line under == claim, so the slice
+        # runs through == timeline. Stopping at gen=2 dropped every header
+        # after the claim.
+        pre = parts[1].split("</pre>", 1)[0]
+        js = parts[2].split('out: "', 1)[1].split('"', 1)[0].replace("\\n", "\n")
+        self.assertEqual(pre.strip(), js.strip())
+        scene = pre.strip()
         positions = [scene.index(header) for header in SITTING]
         self.assertEqual(positions, sorted(positions))
+        between = scene.split("== claim", 1)[1].split("== doctor", 1)[0]
+        self.assertEqual(between.strip(), "gen=2")
+        self.assertLess(scene.index("gen=2"), scene.index("== timeline"))
+        self.assertNotIn("== timeline\ngen=2", scene)
         self.assertNotIn("== sync", scene)
         sit = page("docs/sit/index.html")
         self.assertIn("blockers, reclaim, claim, doctor", sit)
         self.assertNotIn("reclaim, then the claim", sit)
         self.assertIn("A repository with no such file says nothing about sync", sit)
         self.assertNotIn("doctor, sync, cards", sit)
+
+    def test_handbook_session_sitting_order(self) -> None:
+        session = page("handbook/session.html")
+        self.assertIn("blockers, reclaim, claim, doctor", session)
+        self.assertNotIn(
+            "doctor, cards, due, island, recall, timeline, claim",
+            session,
+        )
 
     def test_force_push_asks(self) -> None:
         index = page("index.html")
