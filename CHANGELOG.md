@@ -2,6 +2,12 @@
 
 All notable changes to `leidarljos.github.io` are documented in this file.
 
+## Unreleased
+
+### Added
+
+- The accession note says that a citation is not a merge.
+
 ## 0.1.3 - 2026-12-25
 
 ### Fixed
