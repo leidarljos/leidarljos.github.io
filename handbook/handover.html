@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The receiver checks the bag.</title>
+<meta name="description" content="ljos handover writes a ticket, its deeds and the memories to one directory. ljos receive checks it before anything is imported." />
+<meta name="generator" content="Org Mode" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{var t=localStorage._theme;if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/site.css">
+<script defer src="/theme.js"></script>
+<meta name="theme-color" content="#33302A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<script defer src="https://antics-api.turtletech.us/antics.js"></script>
+<script>window.antics=window.antics||{event:function(){}};document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.hostname&&a.hostname!==location.hostname)antics.event("Outbound Link",{url:a.href});});</script>
+<meta property="og:image" content="https://leidarljos.github.io/og.png">
+<link rel="canonical" href="https://leidarljos.github.io/handbook/handover.html">
+<meta property="og:title" content="The receiver checks the bag.">
+</head>
+<body>
+<div id="preamble" class="status">
+<a class="skip" href="#content">Skip to content</a>
+<nav class="top" aria-label="Site">
+  <a class="brand" href="/">
+    <img src="/icon.svg" alt="">
+    leiðarljós
+  </a>
+  <ul>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/search/">Search</a></li>
+    <li><a href="/handbook/" aria-current="page">Handbook</a></li>
+    <li class="nav-later"><a href="/docs/about/">About</a></li>
+    <li class="nav-later"><a href="/docs/reference/">Reference</a></li>
+    <li class="nav-later"><a href="https://leidarljos.github.io/vissue">vissue</a></li>
+    <li class="nav-later"><a href="https://github.com/leidarljos">GitHub</a></li>
+  </ul>
+      <details class="nav-more">
+        <summary>More</summary>
+        <a href="/docs/about/">About</a>
+        <a href="/docs/reference/">Reference</a>
+        <a href="https://leidarljos.github.io/vissue">vissue</a>
+        <a href="https://github.com/leidarljos">GitHub</a>
+      </details>
+  <form class="nav-search" role="search" action="/docs/search/" method="get">
+    <label class="skip" for="nav-q">Search</label>
+    <input id="nav-q" name="q" type="search" placeholder="Search" />
+  </form>
+  <button class="theme-switch" type="button" data-theme-switch hidden aria-label="Colour scheme: system. Switch to light."><svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg><svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3a6.364 6.364 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>
+</nav>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">The receiver checks the bag.</h1>
+</header><p>
+<a href="index.html">Back to the field</a>
+</p>
+
+<p>
+<code>ljos handover --out DIR --issue ID</code> writes one directory: the ticket with what it stands on, the deeds it cites, and the seat's memories. Each deed travels with the proof that this seat's log holds it. <code>--to user@host:path</code> copies the directory to another machine over ssh.
+</p>
+
+<p>
+<code>ljos receive DIR</code> checks it and changes nothing: every file against the manifest, every deed against the log head, and the signature. <code>--import</code> then takes the memories in, from a sender whose key you accept. An unsigned bag is read and never imported.
+</p>
+
+<p>
+A signature needs the host key that <code>ljos onboard</code> writes. Leave that key in place. The receiver accepts it once, as a <code>signer</code> line in their deed store.
+</p>
+
+<p>
+A bag carries work. It does not carry the claim. The sender releases the ticket or finishes the sitting, and the receiver sits it under a name of their own.
+</p>
+
+<p>
+<a href="https://leidarljos.github.io/ljos/howto-handover.html">How-to</a> · <a href="https://leidarljos.github.io/deedar/">deedar</a>
+</p>
+</div>
+<div id="postamble" class="status">
+<footer class="antics" role="contentinfo">
+  <ul class="foot-tools" aria-label="The leiðarljós crates">
+    <li><a href="https://leidarljos.github.io/ljos/"><img src="/marks/ljos.svg" alt="" width="18" height="18">ljos</a></li>
+    <li><a href="https://leidarljos.github.io/packset/"><img src="/marks/packset.svg" alt="" width="18" height="18">packset</a></li>
+    <li><a href="https://leidarljos.github.io/deedar/"><img src="/marks/deedar.svg" alt="" width="18" height="18">deedar</a></li>
+    <li><a href="https://leidarljos.github.io/vissue/"><img src="/marks/vissue.svg" alt="" width="18" height="18">vissue</a></li>
+    <li><a href="https://leidarljos.github.io/claimdag/"><img src="/marks/claimdag.svg" alt="" width="18" height="18">claimdag</a></li>
+    <li><a href="https://leidarljos.github.io/consensus/"><img src="/marks/consensus.svg" alt="" width="18" height="18">consensus</a></li>
+    <li><a href="https://leidarljos.github.io/ljos-policyd/"><img src="/marks/ljos-policyd.svg" alt="" width="18" height="18">ljos-policyd</a></li>
+  </ul>
+  <p class="foot-line">
+    <span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" ><path d="M7,20H4V4h3V20z M14,20h-3V12h3V20z M21,20h-3V8h3V20z" /></svg>Analytics by <a href="https://antics.turtletech.us/" target="_blank" rel="noopener noreferrer">antics</a></span>
+    <span>provided by <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><ellipse cx="32" cy="11" fill="#80D25B" rx="7" ry="9"/><path fill="#80D25B" d="M20.3,46c0,0-3.2,9.9.3,13.8c3.5,3.9 6.1,3.4 6.1-6C26.8,44.3 20.3,46 20.3,46Z"/><path fill="#80D25B" d="M38.3,46c0,0-3.2,9.9.4,13.8c3.5,3.9 6.1,3.4 6.1-6C44.8,44.3 38.3,46 38.3,46Z" transform="matrix(-1 0 0 1 81.8 0)"/><path fill="#80D25B" d="M20.6,21.2c0,0-6.7-5.8-10.5-5.2C6.2,16.7 6,22.2 6,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L20.6,21.2Z"/><path fill="#80D25B" d="M57.6,21.2c0,0-6.6-5.8-10.5-5.2C43.2,16.7 43,22.2 43,24c0,1.8 1.8,13.3 3.8,12.5c2-0.8 4-8.5 4-8.5c1.9,2.3 4.8,2.5 4.8,2.5L57.6,21.2Z" transform="matrix(-1 0 0 1 100.623 0)"/><path fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32,53C40.8,53 48,44.5 48,34C48,23.5 46.7,17 32,17C17.3,17 16,23.5 16,34C16,44.5 23.2,53 32,53Z"/><polygon fill="#BD7575" stroke="#595959" stroke-linecap="round" stroke-width="2" points="32 22 38.9 26 38.9 34 32 38 25.1 34 25.1 26"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M30,8C28.9,8 28,8.9 28,10"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M36,8C34.9,8 34,8.9 34,10" transform="matrix(-1 0 0 1 70 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M32.1,38.2L32.1,52.4M32,21.7L32,17M25.2,26L17.7,23.1M25.1,34.2L16.8,38.9"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M46.2,26L38.7,23.1" transform="matrix(-1 0 0 1 84.951 0)"/><path stroke="#595959" stroke-linecap="round" stroke-width="2" d="M47.1,34.2L38.8,38.9" transform="matrix(-1 0 0 1 85.891 0)"/></g></svg><a href="https://turtletech.us/" target="_blank" rel="noopener noreferrer">TurtleTech ehf</a></span>
+  </p>
+</footer>
+</div>
+</body>
+</html>
