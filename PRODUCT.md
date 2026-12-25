@@ -16,7 +16,7 @@ The site teaches that visit. Success is a visitor who leaves with the install li
 
 ## Positioning
 
-One written claim is the unit. Search returns that text. The ticket stays open until the tracker closes it.
+One written claim is the unit. Search returns that text. The ticket stays open until `ljos finish ID --close`.
 
 ## Operating Context
 

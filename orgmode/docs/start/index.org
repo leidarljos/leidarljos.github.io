@@ -48,10 +48,10 @@ claim; =ljos graded ID= (or =--lapsed=) moves the clock.
 * Prefer is the same path
 
 #+begin_src console
-$ ljos prefer "never extract on write"
-$ ljos search extract
+$ ljos prefer "run the linter before a push"
+$ ljos search linter
 ...
-  never extract on write
+  run the linter before a push
   place 1, ...
 #+end_src
 
