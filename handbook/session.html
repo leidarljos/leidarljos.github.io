@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>The ticket stays open.</title>
-<meta name="description" content="ljos sitting opens a sitting and ljos finish closes it. The ticket stays open until vissue closes it." />
+<meta name="description" content="ljos sitting opens a sitting and ljos finish ends it. The ticket stays open until ljos finish --close." />
 <meta name="generator" content="Org Mode" />
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,11 +59,15 @@
 </p>
 
 <p>
-<code>ljos sitting ISSUE [--assignee NAME]</code> opens the sitting: blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline, in that order, stopping at the first store that does not answer. The name defaults to this conversation's holder, the seat tagged with its process (<code>ljos seat</code> prints it); a named worker passes its own. Occupancy is holder and issue: one live claim per holder per issue. A second claim is refused with the issue the name still holds and the two verbs that free it: <code>ljos complete</code> finishes it, <code>ljos release</code> hands it back unfinished. <code>ljos finish ISSUE --lesson "..." [--outcome OPTION]</code> closes the sitting: remember, fire the island, complete, learn. A later sitting on the same issue reopens its node and takes it; the ledger keeps the earlier completion.
+<code>ljos sitting ISSUE [--assignee NAME]</code> opens the sitting: blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline, in that order, stopping at the first store that does not answer. The name defaults to this conversation's holder, the seat tagged with its session (<code>ljos seat</code> prints it); a named worker passes its own. A ticket has one holder. A second claim is refused, and the refusal names the holder; <code>ljos send</code> reaches them. <code>ljos finish ISSUE --lesson "..." [--outcome OPTION]</code> ends the sitting: it stores the lesson, hands the claim back and learns from the outcome. A later sitting on the same issue takes it up again.
 </p>
 
 <p>
-The ticket stays open until vissue closes it. The tracker is the graph. Create and claim tickets through <code>vissue</code>. Never hand-edit <code>issues.org</code>. Crate docs: <a href="https://leidarljos.github.io/vissue">vissue</a>.
+The ticket stays open until <code>ljos finish ISSUE --close</code>. Work closes once the ticket cites a deed that verifies, and a decision once its ballots settle. When one seat closes work alone, the ticket is tagged <code>double_check</code>, and <code>ljos audit</code> reviews it. A refused sign-off step lists what is still missing, one item to a line.
+</p>
+
+<p>
+The tracker is the graph. File a ticket with <code>ljos file</code>. Never hand-edit <code>issues.org</code>. Crate docs: <a href="https://leidarljos.github.io/vissue">vissue</a>.
 </p>
 
 <p>

@@ -123,7 +123,9 @@ and leading <code>NAME=value</code> assignments and <code>sudo</code>, <code>env
 come off, so <code>cd repo &amp;&amp; git push</code> meets <code>git push*</code> and a commit message
 that names a command does not. A pattern that says <code>re:</code>, or carries
 <code>\b</code>, <code>\s</code>, <code>\d</code>, <code>\w</code> or an alternation group, is a regular expression
-anchored at the command's start.
+anchored at the command's start. <code>A unless B</code> leaves out the commands
+that <code>B</code> matches, so <code>*ssh*cluster*make* unless *srun*</code> says nothing about
+a build that goes through the queue.
 </p>
 
 <p>
