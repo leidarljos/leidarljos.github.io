@@ -1,12 +1,14 @@
 #+title: The ticket stays open.
-#+description: ljos sitting opens a sitting and ljos finish closes it. The ticket stays open until vissue closes it.
+#+description: ljos sitting opens a sitting and ljos finish ends it. The ticket stays open until ljos finish --close.
 #+options: toc:nil num:nil
 
 [[file:index.org][Back to the field]]
 
-=ljos sitting ISSUE [--assignee NAME]= opens the sitting: blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline, in that order, stopping at the first store that does not answer. The name defaults to this conversation's holder, the seat tagged with its process (=ljos seat= prints it); a named worker passes its own. Occupancy is holder and issue: one live claim per holder per issue. A second claim is refused with the issue the name still holds and the two verbs that free it: =ljos complete= finishes it, =ljos release= hands it back unfinished. =ljos finish ISSUE --lesson "..." [--outcome OPTION]= closes the sitting: remember, fire the island, complete, learn. A later sitting on the same issue reopens its node and takes it; the ledger keeps the earlier completion.
+=ljos sitting ISSUE [--assignee NAME]= opens the sitting: blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline, in that order, stopping at the first store that does not answer. The name defaults to this conversation's holder, the seat tagged with its session (=ljos seat= prints it); a named worker passes its own. A ticket has one holder. A second claim is refused, and the refusal names the holder; =ljos send= reaches them. =ljos finish ISSUE --lesson "..." [--outcome OPTION]= ends the sitting: it stores the lesson, hands the claim back and learns from the outcome. A later sitting on the same issue takes it up again.
 
-The ticket stays open until vissue closes it. The tracker is the graph. Create and claim tickets through =vissue=. Never hand-edit =issues.org=. Crate docs: [[https://leidarljos.github.io/vissue][vissue]].
+The ticket stays open until =ljos finish ISSUE --close=. Work closes once the ticket cites a deed that verifies, and a decision once its ballots settle. When one seat closes work alone, the ticket is tagged =double_check=, and =ljos audit= reviews it. A refused sign-off step lists what is still missing, one item to a line.
+
+The tracker is the graph. File a ticket with =ljos file=. Never hand-edit =issues.org=. Crate docs: [[https://leidarljos.github.io/vissue][vissue]].
 
 File before you speak. An audit with no ids is unfinished work. A leftover that does not fit this sitting is a child ticket, then the original work continues.
 

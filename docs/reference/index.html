@@ -57,7 +57,7 @@
       <div class="page">
         <header class="intro">
           <h1>CLI and MCP</h1>
-          <p class="lead"><code>ljos</code> is the seat. Habitats keep their own CLIs. The ticket stays open until <code>vissue</code> closes it.</p>
+          <p class="lead"><code>ljos</code> is the seat. Habitats keep their own CLIs. The ticket stays open until <code>ljos finish ID --close</code>.</p>
         </header>
       <ul class="subnav" aria-label="Docs">
         <li><a href="/docs/">Overview</a></li>
@@ -74,7 +74,7 @@
           <thead><tr><th>Verb</th><th>Habitat</th><th>Does</th></tr></thead>
           <tbody>
             <tr><td><code>ljos sitting ID</code></td><td>seat</td><td>Open: blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline. Workflow after playbook when the issue or its parent carries one. Panel after playbook on a decision. Sync after doctor only when <code>.ljos/sync.toml</code> names a scope.</td></tr>
-            <tr><td><code>ljos finish ID</code></td><td>seat</td><td>Close: remember, fire, complete, learn. The ticket stays open.</td></tr>
+            <tr><td><code>ljos finish ID</code></td><td>seat</td><td>End: store the lesson, hand the claim back, learn from <code>--outcome</code>. The ticket stays open. <code>--close</code> closes it too, once its checks pass.</td></tr>
             <tr><td><code>ljos remember TEXT</code></td><td>packset</td><td>POST one explicit claim. Starts the writer when none is answering. <code>PACKSET_URL=off</code> is no pack.</td></tr>
             <tr><td><code>ljos prefer TEXT</code></td><td>packset</td><td>Same write path, kind preference.</td></tr>
             <tr><td><code>ljos search QUERY</code></td><td>packset</td><td>Retrieve standing knowledge.</td></tr>
@@ -83,8 +83,9 @@
             <tr><td><code>ljos deed ID [--add ACCESSION]</code></td><td>tracker</td><td>Cite. The bytes stay in deedar. Crate: vissue.</td></tr>
             <tr><td><code>ljos recall ID</code></td><td>tracker</td><td>Working set.</td></tr>
             <tr><td><code>ljos vote ID [--for CHOICE]</code></td><td>tracker</td><td>Ballots.</td></tr>
-            <tr><td><code>ljos claim NODE</code></td><td>claimdag</td><td>This-session CAS.</td></tr>
+            <tr><td><code>ljos claim ID</code></td><td>claimdag</td><td>Take a ticket. One that another seat holds is refused, and the refusal names the holder.</td></tr>
             <tr><td><code>ljos complete NODE</code></td><td>claimdag</td><td>The ticket stays open.</td></tr>
+            <tr><td><code>ljos send SEAT TEXT</code>, <code>ljos inbox</code>, <code>ljos reply ID TEXT</code></td><td>packset</td><td>Mail between seats. The first six characters of a message id are enough when they fit one message.</td></tr>
             <tr><td><code>ljos hook</code></td><td>policyd, pack</td><td>On PreToolUse: ljos-policyd, then your rules; a match adds one warning and the command runs. On a prompt: pack text.</td></tr>
             <tr><td><code>ljos cards</code></td><td>cards</td><td>Read <code>USER.md</code> / <code>MEMORY.md</code>. Never writes.</td></tr>
             <tr><td><code>ljos policy -- ARGV</code></td><td>policyd</td><td>Prints what the check says. Runs nothing. A force push is named, and it runs.</td></tr>
@@ -92,12 +93,12 @@
           </tbody>
         </table>
         <h2>MCP</h2>
-        <p><code>ljos-mcp</code> execs <code>ljos</code>. Tool names match the verbs, including <code>ljos_vote</code>.</p>
+        <p><code>ljos-mcp</code> execs <code>ljos</code>. Tool names match the verbs, including <code>ljos_vote</code>. Each window starts a server of its own unless you <a href="https://leidarljos.github.io/ljos/howto-shared-server.html">run one server for every window</a>, where a write names its <code>seat</code>.</p>
         <table>
           <thead><tr><th>Tool</th><th>Arguments</th><th>Does</th></tr></thead>
           <tbody>
-            <tr><td><code>ljos_remember</code></td><td><code>text</code></td><td>Standing knowledge. Never extract-on-write.</td></tr>
-            <tr><td><code>ljos_prefer</code></td><td><code>text</code></td><td>Standing preference. Never extract-on-write.</td></tr>
+            <tr><td><code>ljos_remember</code></td><td><code>text</code></td><td>One lesson, as written. It is marked as an agent's unless those words are in your latest prompt.</td></tr>
+            <tr><td><code>ljos_prefer</code></td><td><code>text</code></td><td>One preference, stored the same way.</td></tr>
             <tr><td><code>ljos_search</code></td><td><code>query</code></td><td>Retrieve via <code>PACKSET_URL</code>.</td></tr>
             <tr><td><code>ljos_evidence</code></td><td><code>accession</code></td><td>deedar evidence.</td></tr>
             <tr><td><code>ljos_current</code></td><td><code>accession</code></td><td>deedar current tip.</td></tr>
