@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy-of-write — leiðarljós</title>
-  <meta name="description" content="Extract-on-write is refused. Cards stay frozen. The harness memory file is dead.">
+  <meta name="description" content="What writes a memory, whose words it keeps, and what a judge model would be sent.">
   <link rel="canonical" href="https://leidarljos.github.io/docs/privacy/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/site.css">
 <script defer src="/theme.js"></script>
   <meta property="og:title" content="Privacy-of-write — leiðarljós">
-  <meta property="og:description" content="Extract-on-write is refused. Cards stay frozen. The harness memory file is dead.">
+  <meta property="og:description" content="What writes a memory, whose words it keeps, and what a judge model would be sent.">
   <meta property="og:url" content="https://leidarljos.github.io/docs/privacy/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://leidarljos.github.io/og.png">
@@ -56,8 +56,8 @@
     <main id="main">
       <div class="page">
         <header class="intro">
-          <h1>Extract-on-write is refused</h1>
-          <p class="lead">A seat that harvests a transcript is a different product. leiðarljós writes only on Remember: and Prefer:.</p>
+          <h1>What writes a memory, and what leaves the machine</h1>
+          <p class="lead">A memory is a sentence somebody wrote, and ljos says whose it is. It asks no model what to keep unless you turn one on.</p>
         </header>
       <ul class="subnav" aria-label="Docs">
         <li><a href="/docs/">Overview</a></li>
@@ -69,20 +69,26 @@
         <li><a href="/docs/alternatives/">Alternatives</a></li>
         <li><a href="/docs/reference/">Reference</a></li>
       </ul>
-        <h2>Only explicit claims</h2>
-        <p><code>Remember:</code> and <code>Prefer:</code> are the pack writes. The text is the claim. It is not parsed out of a sitting. Empty text is refused.</p>
+        <h2>What writes a memory</h2>
+        <ul>
+          <li><strong>You.</strong> <code>Remember:</code> and <code>Prefer:</code> store the text as the claim.</li>
+          <li><strong>Your prompts.</strong> The prompt hook keeps a standing choice, such as "from now on use tabs in Go files", and a correction, such as "I told you to run the linter first", in your words. <code>LJOS_CAPTURE=off</code> stops the standing choices, not the corrections.</li>
+          <li><strong>An agent.</strong> A lesson it writes is stored at once, as written, and marked as an agent's. <code>ljos accept ID</code> says that you accept it, and <code>ljos forget ID</code> takes it back.</li>
+          <li><strong>The end of a session.</strong> Up to five sentences with a cue word, such as "root cause" or "never", are kept from what you and the agent wrote. Tool output and code blocks are left out. They become unverified notes on the open ticket, and the prompt hook leaves such notes out. With no ticket open they stay in a file on this machine, where <code>ljos search</code> finds them. <code>LJOS_EXTRACT=off</code> turns this off.</li>
+        </ul>
+        <p>Empty text is refused.</p>
         <h2>Cards stay frozen</h2>
         <p><code>USER.md</code> and <code>MEMORY.md</code> are a human freeze. <code>ljos cards</code> prints them. It never writes them. Overflow is an error, not a prompt to dump more.</p>
         <h2>The harness memory file is dead</h2>
         <p>Do not write a client memory file and call it standing knowledge. The pack is the pack. The cards are the cards.</p>
         <h2>Citing a deed names it</h2>
         <p>An accession can be named in more than one habitat. Each habitat keeps its own store. Opening the bytes is a deed question.</p>
-        <h2>Jev sends text off the machine</h2>
-        <p>With <code>~/.config/ljos/jev.toml</code> on, the prompt, up to ten of the pack's claims, a persona's brief, or a stopping turn's request, commands, latest output and final message go to TypeSafe's API. Nothing is sent without that file and <code>enabled = true</code> on the machine. Leave it off where company data must stay on the machine.</p>
+        <h2>A hosted judge is sent text</h2>
+        <p>With <code>~/.config/ljos/jev.toml</code> on, the prompt, up to ten of the pack's claims, a persona's brief, or a stopping turn's request, commands, latest output and final message go to the judge that file names: TypeSafe's API unless it says otherwise. Words that look like credentials are taken out first. Its answer also decides whether a prompt is kept as a correction. A judge you run yourself keeps the request on the machine. Nothing is sent without that file and <code>enabled = true</code>. Leave it off where company data must stay on the machine. The <a href="https://leidarljos.github.io/ljos/howto-judge.html">judge guide</a> has both setups.</p>
         <h2>The ticket stays open</h2>
-        <p><code>ljos complete</code> finishes a session node. The cited ticket stays open until the tracker says otherwise.</p>
+        <p><code>ljos finish</code> ends the sitting. The ticket stays open until <code>ljos finish ID --close</code>.</p>
         <h2>This website</h2>
-        <p>These pages load type from Google Fonts and a counting script from <a href="https://antics.turtletech.us/">antics</a>. The footer names that script. Neither request carries a seat's claims. The sections above are the product's write rule.</p>
+        <p>These pages load type from Google Fonts and a counting script from <a href="https://antics.turtletech.us/">antics</a>. The footer names that script. Neither request carries a seat's claims. The sections above are about ljos, not about this site.</p>
       </div>
     </main>
   </div>

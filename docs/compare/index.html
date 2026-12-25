@@ -56,7 +56,7 @@
       <div class="page">
         <header class="intro">
           <h1>What packset measured</h1>
-          <p class="lead">packset is the standing-knowledge store in the seat. It writes only on Remember: and Prefer:. The crate explanation has the rows. Neighbouring systems are named by protocol.</p>
+          <p class="lead">packset is the standing-knowledge store in the seat. It stores each claim as somebody wrote it, and no model picks or rewrites one. The crate explanation has the rows. Neighbouring systems are named by protocol.</p>
         </header>
       <ul class="subnav" aria-label="Docs">
         <li><a href="/docs/">Overview</a></li>
@@ -70,7 +70,7 @@
       </ul>
 
         <h2>What we measured</h2>
-        <p>LongMemEval_S (doi:10.48550/arXiv.2410.10813), 470 answerable questions, session-level retrieval. The pack writes claims, not harvested chat. Source: <a href="https://github.com/leidarljos/packset/blob/main/crates/packset-daemon/examples/longmemeval.rs"><code>crates/packset-daemon/examples/longmemeval.rs</code></a> in packset. Data held privately.</p>
+        <p>LongMemEval_S (doi:10.48550/arXiv.2410.10813), 470 answerable questions, session-level retrieval. Source: <a href="https://github.com/leidarljos/packset/blob/main/crates/packset-daemon/examples/longmemeval.rs"><code>crates/packset-daemon/examples/longmemeval.rs</code></a> in packset. Data held privately.</p>
         <table>
           <thead><tr><th>Arm</th><th>hit@1</th><th>recall@5</th><th>recall@10</th></tr></thead>
           <tbody>
@@ -103,12 +103,12 @@
                 <td>packset</td>
                 <td>LongMemEval_S session retrieval; QA with a local 7&nbsp;B reader</td>
                 <td>recall@5 0.949 fused, 0.914 lexical; QA 0.549 against a 0.634 labelled ceiling</td>
-                <td>Remember: and Prefer: only</td>
+                <td>Stores a sentence as somebody wrote it; <a href="/docs/privacy/">no model extracts</a></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p>packset's recall@5 is what the rohitg00/agentmemory <a href="https://github.com/rohitg00/agentmemory/blob/main/docs/benchmarks/2026-10-28-retrieval-evaluation.md#results">report</a> calls fractional recall@5: 0.914 lexical next to their 91.7% for BM25. Their <a href="https://github.com/rohitg00/agentmemory/blob/main/benchmark/LONGMEMEVAL.md">older 95.2% hybrid figure</a> scored any-hit on a different pipeline, and the same report says it cannot be compared. The JordanMcCann/agentmemory run reads the LongMemEval <a href="https://github.com/JordanMcCann/agentmemory/blob/main/LEGITIMACY.md">oracle file</a>, whose history holds <a href="https://github.com/xiaowu0162/LongMemEval#-dataset-format">only the evidence sessions</a>, so its neighbour is the 0.634 labelled-session ceiling, with a different generator and a different judge. <a href="https://arxiv.org/abs/2608.23471">InjecMEM</a> and the <a href="https://arxiv.org/abs/2503.03704">Memory INJection Attack (MINJA)</a> describe the risk of writing from a transcript. packset writes only on Remember: and Prefer:. <a href="/docs/privacy/">Privacy-of-write</a>.</p>
+        <p>packset's recall@5 is what the rohitg00/agentmemory <a href="https://github.com/rohitg00/agentmemory/blob/main/docs/benchmarks/2026-10-28-retrieval-evaluation.md#results">report</a> calls fractional recall@5: 0.914 lexical next to their 91.7% for BM25. Their <a href="https://github.com/rohitg00/agentmemory/blob/main/benchmark/LONGMEMEVAL.md">older 95.2% hybrid figure</a> scored any-hit on a different pipeline, and the same report says it cannot be compared. The JordanMcCann/agentmemory run reads the LongMemEval <a href="https://github.com/JordanMcCann/agentmemory/blob/main/LEGITIMACY.md">oracle file</a>, whose history holds <a href="https://github.com/xiaowu0162/LongMemEval#-dataset-format">only the evidence sessions</a>, so its neighbour is the 0.634 labelled-session ceiling, with a different generator and a different judge. <a href="https://arxiv.org/abs/2608.23471">InjecMEM</a> and the <a href="https://arxiv.org/abs/2503.03704">Memory INJection Attack (MINJA)</a> describe the risk of writing from a transcript. What ljos writes to packset, and what it never hands to a prompt, is on the <a href="/docs/privacy/">privacy page</a>.</p>
 
         <h2>What the other habitats answer</h2>
         <p>Retrieval is one store. The seat also cites frozen product, the tracker, this-session claims, argv law, and weighted agreement. Those questions are not retrieval scores.</p>

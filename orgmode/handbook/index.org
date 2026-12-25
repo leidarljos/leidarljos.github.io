@@ -6,10 +6,10 @@ Open the note for the thing you are about to do. It names the verb, the
 contract, and the failure that looks like success.
 
 - cards :: What the human froze. Read-only.
-- packset :: Standing knowledge. Written only on =Remember:= / =Prefer:=.
+- packset :: Standing knowledge. One claim each, as somebody wrote it.
 - deedar :: Frozen product. Opened by accession.
 - vissue :: The graph and the agreement. Docs: [[https://leidarljos.github.io/vissue][vissue]].
-- claimdag :: Work for this sitting. The ticket stays open until vissue closes it.
+- claimdag :: Work for this sitting. The ticket stays open until =ljos finish ID --close=.
 - policyd :: Argv law is the command-line verdict. =ljos policy= prints the line.
   =ljos-policyd= is the TCB when it is on =PATH= or =POLICYD_BIN=.
   A check is the argv verdict. =ljos hook= injects memory at the
