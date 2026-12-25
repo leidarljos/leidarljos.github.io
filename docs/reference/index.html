@@ -75,7 +75,7 @@
           <tbody>
             <tr><td><code>ljos sitting ID</code></td><td>seat</td><td>Open: blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline. Workflow after playbook when the issue or its parent carries one. Panel after playbook on a decision. Sync after doctor only when <code>.ljos/sync.toml</code> names a scope.</td></tr>
             <tr><td><code>ljos finish ID</code></td><td>seat</td><td>End: store the lesson, hand the claim back, learn from <code>--outcome</code>. The ticket stays open. <code>--close</code> closes it too, once its checks pass.</td></tr>
-            <tr><td><code>ljos remember TEXT</code></td><td>packset</td><td>POST one explicit claim. Starts the writer when none is answering. <code>PACKSET_URL=off</code> is no pack.</td></tr>
+            <tr><td><code>ljos remember TEXT</code></td><td>packset</td><td>POST one explicit claim. When no writer answers it is queued, and a later command sends it. <code>PACKSET_URL=off</code> is no pack.</td></tr>
             <tr><td><code>ljos prefer TEXT</code></td><td>packset</td><td>Same write path, kind preference.</td></tr>
             <tr><td><code>ljos search QUERY</code></td><td>packset</td><td>Retrieve standing knowledge.</td></tr>
             <tr><td><code>ljos evidence ACCESSION</code></td><td>deedar</td><td>Frozen product bytes.</td></tr>

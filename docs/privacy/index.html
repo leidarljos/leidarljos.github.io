@@ -74,7 +74,7 @@
           <li><strong>You.</strong> <code>Remember:</code> and <code>Prefer:</code> store the text as the claim.</li>
           <li><strong>Your prompts.</strong> The prompt hook keeps a standing choice, such as "from now on use tabs in Go files", and a correction, such as "I told you to run the linter first", in your words. <code>LJOS_CAPTURE=off</code> stops the standing choices, not the corrections.</li>
           <li><strong>An agent.</strong> A lesson it writes is stored at once, as written, and marked as an agent's. <code>ljos accept ID</code> says that you accept it, and <code>ljos forget ID</code> takes it back.</li>
-          <li><strong>The end of a session.</strong> Up to five sentences with a cue word, such as "root cause" or "never", are kept from what you and the agent wrote. Tool output and code blocks are left out. They become unverified notes on the open ticket, and the prompt hook leaves such notes out. With no ticket open they stay in a file on this machine, where <code>ljos search</code> finds them. <code>LJOS_EXTRACT=off</code> turns this off.</li>
+          <li><strong>The end of a session.</strong> Up to five sentences with a cue word, such as "root cause" or "never", are kept from what you and the agent wrote. Tool output and code blocks are left out. They become unverified notes on the open ticket, where <code>ljos recall</code> shows them. With no ticket open they stay in files under <code>.ljos/memory</code> in the tracker's directory. The prompt hook and <code>ljos search</code> leave such notes out. <code>LJOS_EXTRACT=off</code> keeps none.</li>
         </ul>
         <p>Empty text is refused.</p>
         <h2>Cards stay frozen</h2>

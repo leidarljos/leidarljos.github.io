@@ -21,7 +21,8 @@ $ cargo install --locked ljos packset vissue-cli vissue-mcp deedar-cli claimdag-
 
 * Write one claim, then retrieve it
 
-=ljos remember= starts the writer when none is answering.
+When no memory server answers, =ljos remember= queues the lesson, and
+the next =ljos search= starts the server and saves it.
 =PACKSET_URL=off= is the one way to have no pack. A URL pointed
 somewhere else is not replaced.
 

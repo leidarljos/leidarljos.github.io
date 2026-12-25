@@ -4,7 +4,7 @@
 
 [[file:index.org][Back to the field]]
 
-=ljos remember= POSTs one lesson to =/v1/atoms=. =ljos prefer= POSTs one preference. The writer is found on =127.0.0.1:8761= with nothing set; =packset ensure= starts one. A writer that is down is an error, never an empty pack.
+=ljos remember= POSTs one lesson to =/v1/atoms=. =ljos prefer= POSTs one preference. The writer is found on =127.0.0.1:8761= with nothing set; =packset ensure= starts one. With no writer answering, =remember= queues the lesson and a later command sends it, and =ljos search= says that the writer is down. Neither calls the pack empty.
 
 The seat's memory is one workspace, =seat=, from any directory. The pack's own command line keys a workspace to the git remote of the directory it stands in; the seat does not, because a seat is one memory across every repository it works in. =PACKSET_WORKSPACE= names another on purpose. Search is GET =/v1/search= on the seat's workspace. It does not open a deed.
 
@@ -18,6 +18,6 @@ A lesson that rewrites an earlier one (same opening words, a new object) closes 
 
 Every claim enters the review clock on write. =ljos due= lists what is due and ends with one line on the clock; =ljos graded ID= moves it. A claim never graded sinks in search as its retrievability falls.
 
-If =packset status= says up and remember hangs or returns 400, the writer is wedged. =packset stop=, then =packset ensure=. Do not dump the sitting into a card.
+If =packset status= says up and every =remember= is still queued, the writer is wedged. =packset stop=, then =packset ensure=. Do not dump the sitting into a card.
 
 [[https://leidarljos.github.io/docs/privacy/][What writes a memory]]
