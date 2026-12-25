@@ -207,7 +207,7 @@ gen=2
       </section>
 
       <figure class="plate demo-plate" aria-labelledby="fig-demo">
-        <figcaption id="fig-demo"><span>Fig. 3</span> One sitting on a fresh seat, about a minute long. A script types the commands; every line of output is real. The script is <a href="/demo/demo.sh">demo.sh</a>.</figcaption>
+        <figcaption id="fig-demo"><span>Fig. 3</span> Five screens on a fresh seat, about a minute long: a lesson kept, the hook that brings it back, the command check, one holder per ticket, and finish. A script types the commands; every line of output is real. The script is <a href="/demo/demo.sh">demo.sh</a>.</figcaption>
         <div id="demo-player" class="demo-player"><p class="quiet">The recording needs JavaScript. The raw cast is <a href="/demo/ljos-demo.cast">ljos-demo.cast</a>, playable with <code>asciinema play</code>.</p></div>
       </figure>
 
@@ -358,8 +358,8 @@ gen=2
       function make() {
         el.textContent = "";
         AsciinemaPlayer.create(narrow ? "/demo/ljos-demo-narrow.cast" : "/demo/ljos-demo.cast", el, {
-          cols: narrow ? 52 : 120, rows: narrow ? 40 : 30, idleTimeLimit: 1.5, fit: "width",
-          theme: "ljos", poster: "npt:0:28", preload: true, terminalFontFamily: mono
+          cols: narrow ? 52 : 120, rows: narrow ? 30 : 24, fit: "width",
+          theme: "ljos", poster: "npt:0:43", preload: true, terminalFontFamily: mono
         });
       }
       if (document.fonts && document.fonts.load) document.fonts.load('400 1em "IBM Plex Mono"').then(make, make);
