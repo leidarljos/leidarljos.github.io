@@ -85,9 +85,9 @@
             <tr><td><code>ljos vote ID [--for CHOICE]</code></td><td>tracker</td><td>Ballots.</td></tr>
             <tr><td><code>ljos claim NODE</code></td><td>claimdag</td><td>This-session CAS.</td></tr>
             <tr><td><code>ljos complete NODE</code></td><td>claimdag</td><td>The ticket stays open.</td></tr>
-            <tr><td><code>ljos hook</code></td><td>policyd, pack</td><td>On PreToolUse: TCB then pack rules; a deny blocks and a force push asks. On a prompt: pack text.</td></tr>
+            <tr><td><code>ljos hook</code></td><td>policyd, pack</td><td>On PreToolUse: ljos-policyd, then your rules; a match adds one warning and the command runs. On a prompt: pack text.</td></tr>
             <tr><td><code>ljos cards</code></td><td>cards</td><td>Read <code>USER.md</code> / <code>MEMORY.md</code>. Never writes.</td></tr>
-            <tr><td><code>ljos policy -- ARGV</code></td><td>policyd</td><td>Prints the argv verdict. Runs nothing. A force push asks.</td></tr>
+            <tr><td><code>ljos policy -- ARGV</code></td><td>policyd</td><td>Prints what the check says. Runs nothing. A force push is named, and it runs.</td></tr>
             <tr><td><code>ljos consensus ID</code></td><td>consensus crate</td><td>DeGroot / ODE over the ballots. <code>--compare</code> also runs <code>vissue consensus</code>.</td></tr>
           </tbody>
         </table>
