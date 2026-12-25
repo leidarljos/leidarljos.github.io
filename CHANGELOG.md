@@ -16,6 +16,7 @@ All notable changes to `leidarljos.github.io` are documented in this file.
 - The first screen of the home page has the question ljos answers, the install line, what the first command prints and the way to the tutorial.
 - The recorded demo shows one idea per screen: a lesson, the hook that brings it back, the command check, one holder per ticket, and finish. No lesson waits for a yes.
 - The judge text on the runner page is two short sections that link the guide.
+- The pages name ljos v1.5.0, vissue v0.29.2, packset v0.20.1, claimdag v0.12.1, consensus v0.12.0, deedar v0.9.0, kitline v0.7.0, ljos-policyd v0.11.0, phronesis v0.4.0, wavesched v0.3.0.
 
 ### Fixed
 

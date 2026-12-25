@@ -18,7 +18,7 @@ CARGO = (
     "cargo install --locked ljos packset vissue-cli vissue-mcp deedar-cli"
     " claimdag-cli ljos-policyd ljos-consensus"
 )
-# Print order of required sections in ljos v1.4.0 `SITTING_SECTIONS`.
+# Print order of required sections in ljos v1.5.0 `SITTING_SECTIONS`.
 # sync, workflow and panel are optional and stay out of the specimen.
 SITTING = (
     "== blockers",
@@ -33,18 +33,18 @@ SITTING = (
     "== timeline",
 )
 CURRENT_TAGS = (
-    "ljos v1.4.0",
-    "vissue v0.28.4",
-    "packset v0.20.0",
-    "claimdag v0.12.0",
+    "ljos v1.5.0",
+    "vissue v0.29.2",
+    "packset v0.20.1",
+    "claimdag v0.12.1",
     "consensus v0.12.0",
     "deedar v0.9.0",
-    "kitline v0.6.0",
-    "ljos-policyd v0.10.0",
-    "phronesis v0.3.3",
-    "wavesched v0.2.0",
+    "kitline v0.7.0",
+    "ljos-policyd v0.11.0",
+    "phronesis v0.4.0",
+    "wavesched v0.3.0",
 )
-# What the command check of ljos v1.4.0 says about a force push. The check
+# What the command check of ljos v1.5.0 says about a force push. The check
 # names a risk and the command runs, so no page may show it refusing or asking.
 WARNED = "allow\twarn\tgit-force-push\ta force push rewrites a published branch"
 HOOK_WARNED = '"additionalContext":"%s"' % WARNED.replace("\t", r"\t")
@@ -76,7 +76,7 @@ class SiteClaims(unittest.TestCase):
         parts = index.split("ljos sitting demo-k29f --verbose")
         self.assertEqual(len(parts), 3)
         # The static pre uses real newlines. The scene string stores JS \n.
-        # ljos v1.4.0 prints gen=2 on the line under == claim, so the slice
+        # ljos v1.5.0 prints gen=2 on the line under == claim, so the slice
         # runs through == timeline. Stopping at gen=2 dropped every header
         # after the claim.
         pre = parts[1].split("</pre>", 1)[0]
@@ -263,8 +263,8 @@ class SiteClaims(unittest.TestCase):
         habitats = page("docs/habitats/index.html")
         llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
         home = page("index.html")
-        self.assertIn("ljos v1.4.0", home)
-        self.assertIn('"softwareVersion": "1.4.0"', home)
+        self.assertIn("ljos v1.5.0", home)
+        self.assertIn('"softwareVersion": "1.5.0"', home)
         self.assertIn('"codeRepository": "https://github.com/leidarljos/ljos"', home)
         self.assertIn("SoftwareSourceCode", home)
         for token in CURRENT_TAGS:
