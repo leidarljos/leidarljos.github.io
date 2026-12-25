@@ -44,14 +44,16 @@ CURRENT_TAGS = (
     "phronesis v0.3.3",
     "wavesched v0.2.0",
 )
-ASK = (
-    "ask: a force push rewrites shared history; the agent asks you first"
-    " (rule: built-in push)"
-)
-HOOK_ASK = (
-    '"permissionDecision":"ask","permissionDecisionReason":"a force push'
-    " rewrites shared history; the agent asks you first"
-    " (ljos rule `built-in push`)\""
+# What the command check of ljos v1.4.0 says about a force push. The check
+# names a risk and the command runs, so no page may show it refusing or asking.
+WARNED = "allow\twarn\tgit-force-push\ta force push rewrites a published branch"
+HOOK_WARNED = '"additionalContext":"%s"' % WARNED.replace("\t", r"\t")
+NOT_THE_CHECK = (
+    "permissionDecision",
+    "asks you first",
+    "a deny blocks",
+    "blocks a deny",
+    "ljos approve",
 )
 
 
@@ -102,20 +104,18 @@ class SiteClaims(unittest.TestCase):
             session,
         )
 
-    def test_force_push_asks(self) -> None:
-        index = page("index.html")
-        policy = page("docs/policy/index.html")
-        argv = page("orgmode/handbook/argv.org")
-        handbook = page("handbook/argv.html")
-        self.assertIn(ASK, index)
-        self.assertNotIn("deny\tgit-force-push", index)
-        self.assertNotIn("rule: git-force-push", index)
-        for name, text in (("policy", policy), ("argv.org", argv), ("argv.html", handbook)):
-            self.assertIn(HOOK_ASK, text, name)
-            self.assertNotIn('permissionDecision":"deny"', text, name)
-            self.assertNotIn("ljos rule `git-force-push`", text, name)
-        self.assertIn("deny: Never force push. (rule: *--force*)", policy)
-        self.assertIn("On a force push the binary prints", policy)
+    def test_a_force_push_is_named_and_runs(self) -> None:
+        # The home page keeps its scenes in a script, tabs escaped.
+        self.assertIn(WARNED.replace("\t", r"\t"), page("index.html"))
+        self.assertIn(WARNED, page("docs/policy/index.html"))
+        for name in ("docs/policy/index.html", "orgmode/handbook/argv.org", "handbook/argv.html"):
+            self.assertIn(HOOK_WARNED, page(name), name)
+        for path in ROOT.rglob("*.html"):
+            name = path.relative_to(ROOT).as_posix()
+            if name.startswith("vendor/"):
+                continue
+            for claim in NOT_THE_CHECK:
+                self.assertNotIn(claim, page(name), name)
 
     def test_reference_matches_shipped_verbs(self) -> None:
         ref = page("docs/reference/index.html")
@@ -124,7 +124,7 @@ class SiteClaims(unittest.TestCase):
         self.assertIn("--compare", ref)
         self.assertIn("vissue consensus", ref)
         self.assertIn("Runs nothing", ref)
-        self.assertIn("a force push asks", ref)
+        self.assertIn("A force push is named, and it runs", ref)
         overview = page("docs/index.html")
         self.assertIn("nine other sections", overview)
         self.assertIn("ljos finish ID --close", overview)

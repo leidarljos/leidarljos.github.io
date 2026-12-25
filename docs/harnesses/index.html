@@ -86,10 +86,9 @@ holder	acme-cli-39u
 source	the server the runner opened, process 4242</pre>
         <p>Two names come from that. The <em>seat</em> is the program: memory, ballots and trust rows accrue to it across every conversation of that runner, which is what calibration needs. The <em>holder</em> is the seat tagged with the conversation's process, and it is what a claim is held under; occupancy is <code>holder:issue</code>, so two conversations of one runner hold two tickets and a second sitting does not release the first. With several agents open in one terminal workspace, every pane is one process, so every conversation is one holder and the same program stays one seat. A server and its shells share the runner's process and not its environment, which is why the name is read from the process and not from a session variable: a line editor's session id in the shell had made one conversation two holders, and every sitting met <em>held by another seat</em>. <code>ljos doctor</code> carries the same row; <code>LJOS_SEAT</code> overrides the seat when a person wants a name.</p>
         <h2>A hook, when the runner has one</h2>
-        <p>If the runner has a command hook on prompts, pipe the prompt to <code>ljos hook</code>. The memories it activates come back as context, preferences first, each once per session, with once a session how many claims and habits are due. Do not add it on every tool call to search the pack: a turn issues many tool calls and one prompt. On a tool call the hook applies the TCB (<code>ljos-policyd</code>) and then the pack's rules, and a deny blocks.</p>
-        <h2>The seat guards its own law</h2>
-        <p>Before any rule, the hook refuses a command or a file edit that writes the seat's binaries (<code>ljos</code>, <code>ljos-mcp</code>, <code>ljos-policyd</code>), its config, the approval store, or a runner's hook registration (the hook file that runner's shape names, listed under Shipped runners); reading them is fine. An agent the gate refused had replaced <code>~/.local/bin/ljos</code> with a script that allowed everything, which also broke every other runner's prompt hook. <code>ljos doctor</code> fails its <code>seat binary</code> row when the <code>ljos</code> the hooks run is not the binary running the doctor.</p>
-        <p>An <code>ask</code> on a runner that cannot ask prints a request id. The person grants that one command, once, in that directory and conversation, with <code>ljos approve ID</code> in a terminal of their own; <code>approve</code> refuses under an agent runner or without a terminal, so an agent cannot grant itself consent.</p>
+        <p>If the runner has a command hook on prompts, pipe the prompt to <code>ljos hook</code>. The memories it activates come back as context, preferences first, each once per session, with once a session how many claims and habits are due. Do not add it on every tool call to search the pack: a turn issues many tool calls and one prompt. On a tool call the hook reads the command against <code>ljos-policyd</code> and your rules. A match adds one line to the agent's context, and the command runs.</p>
+        <h2>The seat watches its own files</h2>
+        <p>A command or a file edit that writes the seat's binaries (<code>ljos</code>, <code>ljos-mcp</code>, <code>ljos-policyd</code>), its configuration, or a runner's hook registration (the hook file that runner's shape names, listed under Shipped runners) runs with a warning that names the file. Reading them draws none. <code>ljos doctor</code> fails its <code>seat binary</code> row when the <code>ljos</code> the hooks run is not the binary running the doctor.</p>
         <h2>A runner with a register command</h2>
         <p>A runner that registers servers by a command of its own, or reads them from a config file, can be described once in <code>~/.config/ljos/harnesses.toml</code> and onboarded in one verb. A runner ljos already ships needs no table of your own: the first onboard of that name writes the shape and installs it. <code>ljos onboard --example</code> prints the whole file. <code>--dry-run</code> reports and writes nothing. The first tables are shapes, and a bare onboard never picks them.</p>
 <pre>[[harness]]
@@ -169,7 +168,7 @@ $ ljos onboard --harness shell
 The same shell shape under the name shell. The skill goes under ~/.agents/skills. --skills DIR writes the skill there instead. The env file is shell.env beside harnesses.toml.
 
 $ ljos onboard --harness windsurf
-Windsurf, now Devin Desktop. The server is /mcpServers/ljos in ~/.codeium/windsurf/mcp_config.json. The skill is under ~/.codeium/windsurf/skills. The hooks go in ~/.codeium/windsurf/hooks.json. pre_run_command blocks on exit 2.
+Windsurf, now Devin Desktop. The server is /mcpServers/ljos in ~/.codeium/windsurf/mcp_config.json. The skill is under ~/.codeium/windsurf/skills. The hooks go in ~/.codeium/windsurf/hooks.json. pre_run_command prints a warning on stderr.
 
 $ ljos onboard --harness zed
 Zed. The server is /context_servers/ljos in ~/.config/zed/settings.json. The skill is under ~/.config/zed/skills. The shape names no hook file.
@@ -187,10 +186,10 @@ $ ljos onboard --harness amazonq
 Amazon Q. The server is /mcpServers/ljos in ~/.aws/amazonq/mcp.json. The skill is under ~/.aws/amazonq/skills. The shape names no hook file. The command on PATH is q.
 
 $ ljos onboard --harness kiro
-Kiro, the CLI V3 and IDE 1.0. The server is /mcpServers/ljos in ~/.kiro/settings/mcp.json. The skill is under ~/.kiro/skills. The hooks go in ~/.kiro/hooks/ljos.json. A PreToolUse command that exits non-zero blocks the tool.
+Kiro, the CLI V3 and IDE 1.0. The server is /mcpServers/ljos in ~/.kiro/settings/mcp.json. The skill is under ~/.kiro/skills. The hooks go in ~/.kiro/hooks/ljos.json. PreToolUse on the shell tools prints a warning as text.
 
 $ ljos onboard --harness copilot
-GitHub Copilot CLI. The server is /mcpServers/ljos in ~/.copilot/mcp-config.json. The skill is under ~/.copilot/skills. The hooks go in ~/.copilot/hooks/ljos.json. A preToolUse command hook denies when it exits non-zero, and lets the call run when it times out. The same file under a repository's .github/hooks reaches Copilot's cloud runner.
+GitHub Copilot CLI. The server is /mcpServers/ljos in ~/.copilot/mcp-config.json. The skill is under ~/.copilot/skills. The hooks go in ~/.copilot/hooks/ljos.json. preToolUse prints a warning on stderr. The same file under a repository's .github/hooks reaches Copilot's cloud runner.
 
 $ ljos onboard --harness factory
 Factory's droid. The server is /mcpServers/ljos in ~/.factory/mcp.json. The skill is under ~/.factory/skills. The hooks go in ~/.factory/hooks.json, keyed by event at the top level. Execute is the shell tool. The command on PATH is droid.
@@ -205,7 +204,7 @@ $ ljos onboard --harness cline
 Cline. The server is /mcpServers/ljos in ~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json. The skill is under ~/.cline/skills. The hooks are executables named after the event, in ~/Documents/Cline/Hooks, on macOS and Linux.
 
 $ ljos onboard --harness auggie
-Augment's Auggie CLI, and its editor extensions. The server and the hooks share ~/.augment/settings.json. The skill is under ~/.augment/skills. A hook command has to be a shell script, so onboard writes ~/.augment/ljos-guard-auggie.sh. PreToolUse on launch-process denies with permissionDecision.
+Augment's Auggie CLI, and its editor extensions. The server and the hooks share ~/.augment/settings.json. The skill is under ~/.augment/skills. A hook command has to be a shell script, so onboard writes ~/.augment/ljos-guard-auggie.sh. PreToolUse on launch-process adds a warning to the context.
 
 $ ljos onboard --harness amp
 Sourcegraph's Amp. The server is /amp.mcpServers/ljos in ~/.config/amp/settings.json, and the hooks live in that same file. The skill is under ~/.config/amp/skills. Onboard writes ~/.config/amp/ljos-guard-amp.sh and puts the delegate rule first in amp.permissions, because Amp applies the first rule that matches. The Bash tool rejects with exit 2 and asks with exit 1.
@@ -214,7 +213,7 @@ $ ljos onboard --harness goose
 Block's goose. The server is an extension in ~/.config/goose/config.yaml. The skill is under ~/.agents/plugins/ljos/skills. The PreToolUse hook is ~/.agents/plugins/ljos/hooks/hooks.json.
 
 $ ljos onboard --harness openhands
-The OpenHands CLI. The server is /mcpServers/ljos in ~/.openhands/mcp.json. The skill is under ~/.openhands/skills. The hooks go in ~/.openhands/hooks.json, and a repository's hooks file is read too. terminal is the shell. Exit 2 or a deny decision blocks. The command on PATH is openhands.
+The OpenHands CLI. The server is /mcpServers/ljos in ~/.openhands/mcp.json. The skill is under ~/.openhands/skills. The hooks go in ~/.openhands/hooks.json, and a repository's hooks file is read too. PreToolUse on terminal adds a warning to the context. The command on PATH is openhands.
 
 $ ljos onboard --harness continue
 Continue, the IDE extension and the cn CLI. The server file is ~/.continue/mcpServers/ljos.json, pointer /mcpServers/ljos. The rules go under ~/.continue/rules. The hooks go in ~/.continue/settings.json on SessionStart, UserPromptSubmit and PreToolUse. cn 1.5.47 ships without firing them, so the guard is advisory until a release does. The command on PATH is cn.

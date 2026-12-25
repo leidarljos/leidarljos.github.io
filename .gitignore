@@ -105,7 +105,6 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
-!.leakguard.toml
 
 # Sphinx docs
 sphinx/.venv-docs/

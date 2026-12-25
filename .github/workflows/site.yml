@@ -27,3 +27,19 @@ jobs:
 
       - name: Committed handbook HTML matches the rebuild
         run: .github/workflows/check-handbook.sh
+
+  # The pages' own commands, install line included, on a machine that has none
+  # of the programs.
+  walkthrough:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: First write
+        run: python3 scripts/run_walkthrough.py docs/start/index.html
+
+      - name: Sit and finish
+        if: success() || failure()
+        run: python3 scripts/run_walkthrough.py docs/sit/index.html

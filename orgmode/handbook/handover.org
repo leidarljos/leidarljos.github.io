@@ -1,0 +1,15 @@
+#+title: The receiver checks the bag.
+#+description: ljos handover writes a ticket, its deeds and the memories to one directory. ljos receive checks it before anything is imported.
+#+options: toc:nil num:nil
+
+[[file:index.org][Back to the field]]
+
+=ljos handover --out DIR --issue ID= writes one directory: the ticket with what it stands on, the deeds it cites, and the seat's memories. Each deed travels with the proof that this seat's log holds it. =--to user@host:path= copies the directory to another machine over ssh.
+
+=ljos receive DIR= checks it and changes nothing: every file against the manifest, every deed against the log head, and the signature. =--import= then takes the memories in, from a sender whose key you accept. An unsigned bag is read and never imported.
+
+A signature needs the host key that =ljos onboard= writes. Leave that key in place. The receiver accepts it once, as a =signer= line in their deed store.
+
+A bag carries work. It does not carry the claim. The sender releases the ticket or finishes the sitting, and the receiver sits it under a name of their own.
+
+[[https://leidarljos.github.io/ljos/howto-handover.html][How-to]] · [[https://leidarljos.github.io/deedar/][deedar]]
