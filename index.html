@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Write one claim. Search it back.</title>
-  <meta name="description" content="ljos writes one claim, then searches that claim back. At session end it keeps up to five sentences from the transcript.">
+  <meta name="description" content="What does a coding agent do next? ljos gives it a memory that outlives the session, a ticket queue it shares, and a warning on a risky shell command.">
   <link rel="canonical" href="https://leidarljos.github.io/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,10 +14,10 @@
   <script defer src="/theme.js"></script>
   <link rel="stylesheet" href="/vendor/asciinema-player-3.17.0/asciinema-player.css">
   <meta property="og:title" content="Write one claim. Search it back.">
-  <meta property="og:description" content="ljos writes one claim, then searches that claim back. At session end it keeps up to five sentences from the transcript.">
+  <meta property="og:description" content="What does a coding agent do next? ljos gives it a memory that outlives the session, a ticket queue it shares, and a warning on a risky shell command.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Write one claim. Search it back.">
-  <meta name="twitter:description" content="ljos writes one claim, then searches that claim back. At session end it keeps up to five sentences from the transcript.">
+  <meta name="twitter:description" content="What does a coding agent do next? ljos gives it a memory that outlives the session, a ticket queue it shares, and a warning on a risky shell command.">
   <meta name="twitter:image" content="https://leidarljos.github.io/og.png">
   <meta property="og:url" content="https://leidarljos.github.io/">
   <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
     "url": "https://leidarljos.github.io/",
     "codeRepository": "https://github.com/leidarljos/ljos",
     "programmingLanguage": "Rust",
-    "description": "ljos writes one claim, then searches that claim back. At session end it keeps up to five sentences from the transcript.",
+    "description": "What does a coding agent do next? ljos gives it a memory that outlives the session, a ticket queue it shares, and a warning on a risky shell command.",
     "author": {
       "@type": "Person",
       "name": "Rohit Goswami",
@@ -80,7 +80,7 @@
       <header class="hero-journal">
         <h1>Write one claim. Search it back.</h1>
         <p class="rule" aria-hidden="true"></p>
-        <p class="lead">ljos gives coding agents a memory, a work tracker, and a warning on a risky shell command. Claude Code, Codex, Cursor, and opencode are such agents, and so is <a href="/docs/harnesses/">Antigravity's <code>agy</code></a>. It writes one claim when you say Remember: or Prefer:, then searches that claim back. At session end it reads the transcript and keeps up to five sentences. That read is on by default. Set <code>LJOS_EXTRACT=off</code> to turn it off. Memory stays on your machine unless you turn Jev on.</p>
+        <p class="lead"><strong>What does this agent do next?</strong> ljos gives Claude Code, Codex, Cursor and <a href="/docs/harnesses/">other coding agents</a> a memory that outlives the session and a ticket queue they share. Both are plain files on your machine, and both come back when the agent starts work. A risky shell command draws a warning.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="/docs/start/">Write one claim</a>
           <a class="btn btn-ghost" href="/docs/sit/">How sitting works</a>
@@ -88,8 +88,22 @@
         </div>
       </header>
 
+      <div class="install" aria-label="Install">
+        <header>
+          <span>install, then write one claim</span>
+          <button type="button" data-copy="curl -fsSLO https://github.com/leidarljos/ljos/releases/latest/download/install.sh &amp;&amp; sh install.sh&#10;ljos remember &#34;the default fuse is CombMNZ&#34;&#10;ljos search fuse">Copy</button>
+        </header>
+        <pre>$ curl -fsSLO https://github.com/leidarljos/ljos/releases/latest/download/install.sh &amp;&amp; sh install.sh
+$ ljos remember "the default fuse is CombMNZ"
+remembered (lesson): the default fuse is CombMNZ
+  id 1b681718, next review 2026-12-26 02:28 -06:00
+saved as a standing lesson; run `ljos search "QUERY"` to read it
+$ ljos search fuse</pre>
+      </div>
+      <p class="quiet">The <a href="/docs/start/">first-write tutorial</a> goes through these lines and shows what each one prints. <code>ljos remember</code> starts the memory writer when none is answering. The name is <a href="/docs/about/">leiðarljós</a>.</p>
+
       <figure class="plate" aria-labelledby="fig-sit">
-        <figcaption id="fig-sit"><span>Fig. 1</span> A sitting, in the order ljos prints it. The ticket stays open until vissue closes it.</figcaption>
+        <figcaption id="fig-sit"><span>Fig. 1</span> A sitting is one piece of work on one ticket. These are its sections, in the order ljos prints them. The ticket stays open until <code>ljos finish ID --close</code>.</figcaption>
         <div class="term" aria-label="ljos sitting specimen">
           <div class="term-bar">
             <span class="term-title">specimen</span>
@@ -112,16 +126,6 @@ gen=2
 == recall
 == timeline</pre>
         </div>
-        <div class="install" aria-label="Install">
-          <header>
-            <span>install</span>
-            <button type="button" data-copy="curl -fsSLO https://github.com/leidarljos/ljos/releases/latest/download/install.sh &amp;&amp; sh install.sh&#10;ljos remember &#34;the default fuse is CombMNZ&#34;&#10;ljos search fuse">Copy</button>
-          </header>
-          <pre>curl -fsSLO https://github.com/leidarljos/ljos/releases/latest/download/install.sh &amp;&amp; sh install.sh
-ljos remember "the default fuse is CombMNZ"
-ljos search fuse</pre>
-        </div>
-        <p class="quiet"><code>ljos remember</code> starts the writer when none is answering. The walk is the <a href="/docs/start/">first write</a>. The name is <a href="/docs/about/">leiðarljós</a>.</p>
       </figure>
 
       <section class="band why" aria-labelledby="why-h">
@@ -141,7 +145,7 @@ ljos search fuse</pre>
             <p>A coding agent with a shell can push, delete, or pipe a download into <code>sh</code> on its own judgement.</p>
           </div>
         </div>
-        <p class="why-answer">ljos writes a memory on <code>Remember:</code> and on <code>Prefer:</code>. A session-end pass can keep five transcript sentences; leave <code>LJOS_EXTRACT</code> unset for that, or set it to <code>off</code>. Memory lives in plain local files you can read. A shell command that matches a fixed rule draws a warning; the check never blocks. Jev is an optional hosted decision model. <code>jev.toml</code> sets its host. With Jev on, the prompt and the candidate memories leave the machine. See the <a href="https://github.com/leidarljos/ljos/blob/main/docs/privacy.md">privacy note</a>.</p>
+        <p class="why-answer">ljos writes a memory when you say <code>Remember:</code> or <code>Prefer:</code>, state a standing choice, or correct the agent, and it keeps your words. What an agent writes is marked as an agent's. When a session ends, up to five of its sentences become unverified notes on the open ticket; <code>LJOS_EXTRACT=off</code> turns that off. <a href="/docs/privacy/">What writes a memory</a>. Memory lives in plain local files you can read. A shell command that matches a fixed rule draws a warning; the check never blocks. Jev is an optional hosted decision model. <code>jev.toml</code> sets its host. With Jev on, the prompt and the candidate memories leave the machine. See the <a href="https://github.com/leidarljos/ljos/blob/main/docs/privacy.md">privacy note</a>.</p>
       </section>
 
       <section class="band" aria-labelledby="loop-h">
@@ -158,12 +162,12 @@ ljos search fuse</pre>
             <li>
               <span class="n">02</span>
               <h3>Work</h3>
-              <p><code>ljos note</code> logs progress on the ticket. <code>deedar create</code> records what the work produced, and <code>ljos deed</code> cites it. <code>ljos remember</code> and <code>ljos prefer</code> are the only memory writes.</p>
+              <p><code>ljos note</code> logs progress on the ticket. <code>deedar create</code> records what the work produced, and <code>ljos deed</code> cites it. <code>ljos remember</code> and <code>ljos prefer</code> store a claim as you wrote it.</p>
             </li>
             <li>
               <span class="n">03</span>
               <h3>Finish</h3>
-              <p><code>ljos finish ID</code> remembers the lesson, fires the island, completes the session node, and learns from an outcome when one is named. The ticket stays open until vissue closes it.</p>
+              <p><code>ljos finish ID</code> stores the lesson, hands the claim back, and learns from an outcome when one is named. The ticket stays open for review. <code>--close</code> closes it too, once its checks pass.</p>
             </li>
           </ol>
           <ul class="stores" aria-label="The five stores">
@@ -183,7 +187,7 @@ ljos search fuse</pre>
               <strong>tracker</strong>
               <span class="crate">vissue</span>
               <p>Tickets as plain Org files in a git repository.</p>
-              <span class="touch">sit reads · work notes · finish completes</span>
+              <span class="touch">sit reads · work notes · finish closes, when asked</span>
             </li>
             <li>
               <strong>deeds</strong>
@@ -194,12 +198,12 @@ ljos search fuse</pre>
             <li>
               <strong>claims</strong>
               <span class="crate">claimdag</span>
-              <p>One live claim per holder per ticket. A second claim on a held ticket gets the <code>claim-conflict</code> label. A cycle in the graph gets the <code>graph-cycle</code> label.</p>
-              <span class="touch">sit claims · finish completes</span>
+              <p>One holder per ticket. A second claim is refused, and the refusal names the holder.</p>
+              <span class="touch">sit claims · finish hands back</span>
             </li>
           </ul>
         </figure>
-        <p class="quiet">ljos words: a <em>seat</em> is one agent runner on one machine, with its memory and claims. A <em>sitting</em> is one piece of work on one ticket. A <em>deed</em> is a hashed record of what that work produced. <em>packset</em> is the memory store that search reads, and <em>vissue</em> is the tracker, plain Org files in git. <a href="/docs/about/">leiðarljós</a> is Icelandic for a guiding light.</p>
+        <p class="quiet">ljos words: a <em>seat</em> is the name an agent works under, and its claims and mail go by that name. A <em>sitting</em> is one piece of work on one ticket. A <em>deed</em> is a hashed record of what that work produced. <em>packset</em> is the memory store that search reads, and <em>vissue</em> is the tracker, plain Org files in git. <a href="/docs/about/">leiðarljós</a> is Icelandic for a guiding light.</p>
       </section>
 
       <figure class="plate demo-plate" aria-labelledby="fig-demo">
@@ -208,7 +212,7 @@ ljos search fuse</pre>
       </figure>
 
       <figure class="plate measure-plate" aria-labelledby="fig-measure">
-        <figcaption id="fig-measure"><span>Fig. 4</span> LongMemEval_S, n = 470 answerable questions, session retrieval. CombMNZ fuses BM25+ with e5-large-v2; the default install encodes with bge-small-en-v1.5, and without the encoder search stays lexical. Writes only on Remember: and Prefer:.</figcaption>
+        <figcaption id="fig-measure"><span>Fig. 4</span> LongMemEval_S, n = 470 answerable questions, session retrieval. CombMNZ fuses BM25+ with e5-large-v2; the default install encodes with bge-small-en-v1.5, and without the encoder search stays lexical.</figcaption>
         <table>
           <thead>
             <tr><th>arm</th><th>recall@5</th><th>QA / ceiling</th></tr>
