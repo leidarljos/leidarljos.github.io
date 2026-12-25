@@ -53,7 +53,9 @@ and leading =NAME=value= assignments and =sudo=, =env=, =time=, =nohup=
 come off, so =cd repo && git push= meets =git push*= and a commit message
 that names a command does not. A pattern that says =re:=, or carries
 =\b=, =\s=, =\d=, =\w= or an alternation group, is a regular expression
-anchored at the command's start.
+anchored at the command's start. =A unless B= leaves out the commands
+that =B= matches, so =*ssh*cluster*make* unless *srun*= says nothing about
+a build that goes through the queue.
 
 Edit a pack rule only when argv law itself changes. Do not write
 comments, dates, ticket ids, or sitting notes into it. If the binary

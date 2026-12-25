@@ -13,8 +13,8 @@
 - [Reference](https://leidarljos.github.io/reference/): CLI and configuration reference
 - [Compare](https://leidarljos.github.io/compare/): Comparison with adjacent tools
 - [Sit](https://leidarljos.github.io/docs/sit/): Open a sitting and finish it
-- [Policy](https://leidarljos.github.io/docs/policy/): Argv law and the force-push ask
-- [Privacy](https://leidarljos.github.io/docs/privacy/): What leaves the machine
+- [Policy](https://leidarljos.github.io/docs/policy/): What the command check names, and what it cannot see
+- [Privacy](https://leidarljos.github.io/docs/privacy/): What writes a memory, and what leaves the machine
 - [Harnesses](https://leidarljos.github.io/docs/harnesses/): Agent runners `ljos onboard` installs
 - [Crates](https://leidarljos.github.io/docs/habitats/): One page per store, with current tags
 - [Search](https://leidarljos.github.io/docs/search/): Search this site

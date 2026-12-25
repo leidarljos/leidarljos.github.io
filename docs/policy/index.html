@@ -75,9 +75,9 @@
             <h2>Where a warning comes from</h2>
             <ol>
               <li><strong>ljos-policyd.</strong> A binary with fixed rules. It reads the line as a shell would, through <code>sh -c</code>, <code>env</code>, <code>xargs</code>, pipes and quotes. It names privilege runners (<code>sudo</code>, <code>doas</code>), a download handed to a shell, a recursive delete outside the work tree and <code>/tmp</code>, a setuid <code>chmod</code>, raw-disk writes, a force push, and a command that reads a credential file.</li>
-              <li><strong>Your rules.</strong> <code>ljos rule</code> keeps a pattern and a reason in the seat's memory, and <code>ljos rule --user</code> keeps one for every seat on the machine. A rule is tried against each command of the line. A quoted sentence or a heredoc body counts as data.</li>
+              <li><strong>Your rules.</strong> <code>ljos rule</code> keeps a pattern and a reason in the seat's memory, and <code>ljos rule --user</code> keeps one for every seat on the machine. A rule is tried against each command of the line. A quoted sentence or a heredoc body counts as data. A pattern can name an exception: <code>*ssh*cluster*make* unless *srun*</code> leaves out a build that goes through the queue.</li>
               <li><strong>The seat's own files.</strong> ljos names a command or a file edit that writes the tracker's files by hand, an ljos binary, a hook, or the ljos configuration.</li>
-              <li><strong>The push check.</strong> A push onto <code>develop</code> or <code>main</code> draws a warning until the ticket of the sitting has a settled consensus.</li>
+              <li><strong>The push check.</strong> A push onto <code>develop</code> or <code>main</code> draws a warning until the ticket of the sitting has a settled consensus, and it runs. <code>git config ljos.requirePushConsensus true</code> makes one checkout hold it instead.</li>
             </ol>
             <p>One rule does refuse. A cloud seat cannot force push, delete a branch, or push to a branch outside its list.</p>
           </section>
@@ -132,7 +132,7 @@ allow	warn	git-force-push	a force push rewrites a published branch
             <p>When <code>ljos-policyd</code> is missing, slow or crashes, the command runs without its warnings, and <code>ljos doctor</code> says so. A fault never turns into a refusal.</p>
           </section>
         </div>
-        <p class="quiet">Crate site: <a href="https://leidarljos.github.io/ljos-policyd/">ljos-policyd</a>. The rules in full: the <a href="https://github.com/leidarljos/ljos-policyd#readme">ljos-policyd README</a>.</p>
+        <p class="quiet">Crate site: <a href="https://leidarljos.github.io/ljos-policyd/">ljos-policyd</a>. Every rule, with commands it matches and commands it leaves alone: <a href="https://leidarljos.github.io/ljos-policyd/rules.html">What each rule matches</a>.</p>
       </div>
     </main>
   </div>
