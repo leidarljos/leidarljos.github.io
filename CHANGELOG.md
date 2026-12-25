@@ -2,7 +2,7 @@
 
 All notable changes to `leidarljos.github.io` are documented in this file.
 
-## Unreleased
+## 0.1.3 - 2026-12-25
 
 ### Fixed
 
