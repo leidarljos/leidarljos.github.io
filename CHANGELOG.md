@@ -2,6 +2,21 @@
 
 All notable changes to `leidarljos.github.io` are documented in this file.
 
+## Unreleased
+
+### Fixed
+
+- The sit page runs as written. Its pack has a home and a port of its own, so `finish` keeps the lesson and `search` finds it.
+- The policy page, the home page, the reference and the argv note describe the command check as ljos v1.4.0 behaves: a rule names the risk and the command runs.
+- The first write page shows what `remember`, `search` and `due` print.
+- `deedar create file` takes `--name` or `--id`.
+
+### Added
+
+- The sit page takes one ticket through memory, agreement and handover, from the install line to the clean-up.
+- A handbook note on handing work over.
+- CI installs the current release with each page's own commands, runs the rest of them, and compares the output with the page.
+
 ## 0.1.2 - 2026-12-18
 
 ### Fixed

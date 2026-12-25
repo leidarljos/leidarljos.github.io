@@ -81,7 +81,8 @@ $ export PATH="$HOME/.local/bin:$PATH"</pre>
           </section>
           <section>
             <h2>2. Write one claim, then retrieve it</h2>
-            <pre>$ ljos remember "the default fuse is CombMNZ"
+            <pre>$ export LJOS_SEAT=ada
+$ ljos remember "the default fuse is CombMNZ"
 remembered (lesson): the default fuse is CombMNZ
   id ..., next review ...
 saved as a standing lesson; run `ljos search "QUERY"` to read it
@@ -90,7 +91,7 @@ $ ljos search fuse
 ...
   the default fuse is CombMNZ
   place 1, ...</pre>
-            <p>The lesson is standing: the hook shows it from the next prompt it bears on. <code>ljos remember</code> starts the writer when none is answering. <code>PACKSET_URL=off</code> is the one way to have no pack. A URL pointed somewhere else is not replaced.</p>
+            <p>The lesson is standing: the hook shows it from the next prompt it bears on. <code>LJOS_SEAT</code> names who writes. <code>ljos remember</code> starts the writer when none is answering. <code>PACKSET_URL=off</code> is the one way to have no pack. A URL pointed somewhere else is not replaced.</p>
           </section>
           <section>
             <h2>3. The clock</h2>
