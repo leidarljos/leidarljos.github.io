@@ -57,7 +57,7 @@
       <div class="page">
         <header class="intro">
           <h1>Wire ljos-mcp</h1>
-          <p class="lead">One entry for any runner. The seat names itself after the client that connects, and the shell finds the same name; nothing is set per runner. <code>ljos</code> and <code>ljos-mcp</code> on <code>PATH</code> is the whole install. A terminal <code>ljos onboard</code> installs every shipped runner it finds. The names are under Shipped runners.</p>
+          <p class="lead">One entry for any runner, and one command that writes it. <code>ljos</code> and <code>ljos-mcp</code> on <code>PATH</code> is the whole install. <code>ljos onboard</code> sets up every shipped runner it finds. The names are under Shipped runners.</p>
         </header>
       <ul class="subnav" aria-label="Docs">
         <li><a href="/docs/">Overview</a></li>
@@ -77,14 +77,19 @@
   }
 }
 $ ljos protocol &gt; instructions.md</pre>
-        <p>Paste the entry where the runner keeps its MCP servers. <code>--harness json</code> prints that entry and nothing else. A bare <code>ljos onboard</code> does the same into a pipe. At a terminal it installs every shipped runner it finds, and <code>--harness all</code> does that from a script. <code>command</code> is <code>ljos-mcp</code> when that name on <code>PATH</code> is this install, and the absolute path of this install when it is not. The reason for a path goes to stderr, and stdout stays the JSON. Every runner that speaks MCP over stdio takes this shape, and there is nothing to fill in: the <code>env</code> is empty on purpose. Put the protocol where the agent reads its instructions; the server serves the same text at <code>ljos://protocol</code> and names it in its instructions, so a runner that loads neither skills nor resources still reads it first.</p>
+        <p>Paste the entry where the runner keeps its MCP servers. <code>--harness json</code> prints that entry and nothing else. A bare <code>ljos onboard</code> sets up every shipped runner it finds. Into a pipe it also prints the entry on stdout, with the setup lines on stderr. <code>command</code> is <code>ljos-mcp</code> when that name on <code>PATH</code> is this install, and the absolute path of this install when it is not. The reason for a path goes to stderr, and stdout stays the JSON. Every runner that speaks MCP over stdio takes this shape, and there is nothing to fill in. The <code>env</code> is empty on purpose: an <code>LJOS_SEAT</code> there makes every window of that runner one seat. Put the protocol where the agent reads its instructions; the server serves the same text at <code>ljos://protocol</code> and names it in its instructions, so a runner that loads neither skills nor resources still reads it first.</p>
+        <p>Each window that uses this entry starts an <code>ljos-mcp</code> of its own. One server on a loopback port can serve them all: <a href="https://leidarljos.github.io/ljos/howto-shared-server.html">run one server for every window</a>.</p>
         <h2>Who is sitting</h2>
-        <p>The seat does not know the runners. It knows one thing every runner does: it connects, and says its name. <code>ljos-mcp</code> takes that name at initialize as the seat and leaves a record under the runtime directory keyed by the runner's process. <code>ljos</code> in a shell the runner opens walks its own process tree to that record, or, when the runner has no MCP, to the first ancestor that is not a shell, and names the same seat. A runner's tools and its verbs are one seat with nothing set; a new runner needs no table anywhere.</p>
-<pre>$ ljos seat
-seat	acme-cli
-holder	acme-cli-39u
-source	the server the runner opened, process 4242</pre>
-        <p>Two names come from that. The <em>seat</em> is the program: memory, ballots and trust rows accrue to it across every conversation of that runner, which is what calibration needs. The <em>holder</em> is the seat tagged with the conversation's process, and it is what a claim is held under; occupancy is <code>holder:issue</code>, so two conversations of one runner hold two tickets and a second sitting does not release the first. With several agents open in one terminal workspace, every pane is one process, so every conversation is one holder and the same program stays one seat. A server and its shells share the runner's process and not its environment, which is why the name is read from the process and not from a session variable: a line editor's session id in the shell had made one conversation two holders, and every sitting met <em>held by another seat</em>. <code>ljos doctor</code> carries the same row; <code>LJOS_SEAT</code> overrides the seat when a person wants a name.</p>
+        <p>The <em>seat</em> is the name that memory, ballots and trust rows accrue to. With <code>LJOS_SEAT</code> unset, it comes from the session id the runner puts in its environment, as Claude Code, Codex and Cursor each do. Two windows are then two seats. The name a client sends when it connects is not a seat, and neither is the process tree.</p>
+<pre>$ CLAUDE_CODE_SESSION_ID=0199a1b2-claude-session-one ljos seat
+seat	claude-f2pu9d56g0
+holder	claude-f2pu9d56g0@f2pu9d56g0
+source	CLAUDE_CODE_SESSION_ID in this process
+$ LJOS_SEAT=ada CLAUDE_CODE_SESSION_ID=0199a1b2-claude-session-one ljos seat
+seat	ada
+holder	ada@f2pu9d56g0
+source	LJOS_SEAT; session CLAUDE_CODE_SESSION_ID</pre>
+        <p>A claim is kept under the <em>holder</em>, the seat with its session, so two windows never hold one ticket together. Mail goes to the seat. Search and recall belong to the runner: each Claude Code session finds what the others stored. Set <code>LJOS_SEAT</code> when several sessions should sit as one. With no seat named, a read looks at every seat, and a write takes your login name, which the first write says. <a href="https://leidarljos.github.io/ljos/howto-agents.html">Run two agents on one repository</a> walks through it.</p>
         <h2>A hook, when the runner has one</h2>
         <p>If the runner has a command hook on prompts, pipe the prompt to <code>ljos hook</code>. The memories it activates come back as context, preferences first, each once per session, with once a session how many claims and habits are due. Do not add it on every tool call to search the pack: a turn issues many tool calls and one prompt. On a tool call the hook reads the command against <code>ljos-policyd</code> and your rules. A match adds one line to the agent's context, and the command runs.</p>
         <h2>The seat watches its own files</h2>
@@ -121,17 +126,17 @@ ok	runner-with-a-command mcp	ran runner mcp add -s user ljos -- ljos-mcp
 ok	hook	memory hook: added on UserPromptSubmit, SessionEnd in /home/you/.runner/settings.json
 ok	skill	wrote /home/you/.runner/skills/ljos/SKILL.md</pre>
         <p><code>{server}</code> is <code>ljos-mcp</code> when that name on <code>PATH</code> is this install, and the absolute path when it is not. With no <code>hook_events</code>, the hook is written on UserPromptSubmit and SessionEnd. A table that names <code>hook_events</code> uses that list. The command shape and the TOML shape pass no seat name. A JSON entry may set <code>LJOS_SEAT</code> to the runner's name, as the third table does. The deed store, the tracker, the pack and the host key are the lines after the three above.</p>
-        <p>A runner whose hooks file maps a hook name to its events, and whose payload does not name the event, takes <code>hooks_named</code>: the seat writes its hooks under that name, each command told its event with <code>ljos hook --event</code>. Antigravity's <code>agy</code> is one: <code>ljos onboard --harness antigravity</code> registers the server in <code>~/.gemini/config/mcp_config.json</code>, writes the skill under <code>~/.gemini/config/skills</code>, and writes PreToolUse, PostToolUse, PreInvocation and Stop under the name <code>ljos</code> in <code>~/.gemini/config/hooks.json</code>. PreToolUse is the gate, and agy's shell tool is <code>run_command</code>. That runner asks the person on an <code>ask</code> itself.</p>
+        <p>A runner whose hooks file maps a hook name to its events, and whose payload does not name the event, takes <code>hooks_named</code>: the seat writes its hooks under that name, each command told its event with <code>ljos hook --event</code>. Antigravity's <code>agy</code> is one: <code>ljos onboard --harness antigravity</code> registers the server in <code>~/.gemini/config/mcp_config.json</code>, writes the skill under <code>~/.gemini/config/skills</code>, and writes PreToolUse, PostToolUse, PreInvocation and Stop under the name <code>ljos</code> in <code>~/.gemini/config/hooks.json</code>. PreToolUse is the gate, and agy's shell tool is <code>run_command</code>. A warning comes back as the <code>reason</code> beside <code>decision: allow</code>.</p>
 <pre>[[harness]]
 name = "antigravity"
 config_json = "~/.gemini/config/mcp_config.json"
 json_pointer = "/mcpServers/ljos"
-json_entry = '{"command": "{server}", "args": [], "env": {"LJOS_SEAT": "{name}"}}'
+json_entry = '{"command": "{server}", "args": []}'
 skills = "~/.gemini/config/skills"
 hooks = "~/.gemini/config/hooks.json"
 hooks_named = "ljos"</pre>
         <h2>Shipped runners</h2>
-        <p>Each line below is one runner ljos ships. A terminal <code>ljos onboard</code> installs every runner it finds by a command on <code>PATH</code> or by the directory its config sits in. <code>--harness all</code> is that search from a script. The shell shapes, <code>example-host</code> and <code>shell</code>, are onboarded by name, and so is <code>opencode-v2</code>, which writes the same plugin file as <code>opencode</code>. The <code>runner-with-</code> tables above are examples, and that search skips them.</p>
+        <p>Each line below is one runner ljos ships. <code>ljos onboard</code> sets up every runner it finds by a command on <code>PATH</code> or by the directory its config sits in. The shell shapes, <code>example-host</code> and <code>shell</code>, are onboarded by name, and so is <code>opencode-v2</code>, which writes the same plugin file as <code>opencode</code>. The <code>runner-with-</code> tables above are examples, and that search skips them.</p>
         <p>Copilot, the Gemini CLI, Windsurf, Factory, Kiro, Cline, Qwen, Crush, Auggie, goose, Amp and OpenHands run <code>ljos hook --runner</code> with their own name, and the answer comes back in that runner's own fields.</p>
         <p>The paths are the ones in the tables <code>ljos onboard --example</code> prints, from ljos <code>crates/ljos-cli/src/lib.rs</code>. The hook files for those runners are written by <code>crates/ljos-cli/src/runner_hooks.rs</code>. Grok's hook file is <code>crates/ljos-cli/assets/grok/ljos.json</code>. aider is onboarded beside the tables, in the same <code>lib.rs</code>. <code>opencode-v2</code> is an opt-in shape in that file. <code>docs/orgmode/integration.org</code> lists the other names, including aider.</p>
 <pre>$ ljos onboard --harness opencode
@@ -147,10 +152,10 @@ $ ljos onboard --harness omp
 omp. The server is /mcpServers/ljos in ~/.omp/agent/mcp.json. The skill is under ~/.omp/agent/skills. The plugin is ~/.omp/agent/extensions/ljos.ts. Resume is omp --continue.
 
 $ ljos onboard --harness claude
-Claude Code. claude mcp add -s user ljos registers the server. The hooks go in ~/.claude/settings.json on UserPromptSubmit, SessionEnd, Stop, PostToolUse, PreToolUse, SubagentStop, PreCompact and SessionStart. The skill is under ~/.claude/skills. Agents go under ~/.claude/agents. Resume is claude --continue.
+Claude Code. The server is /mcpServers/ljos in ~/.claude.json, and the other keys in that file stay. The claude command is not needed. The hooks go in ~/.claude/settings.json on UserPromptSubmit, SessionEnd, Stop, PostToolUse, PreToolUse, SubagentStop, PreCompact and SessionStart. The skill is under ~/.claude/skills. Agents go under ~/.claude/agents. Resume is claude --continue.
 
 $ ljos onboard --harness codex
-Codex. The server is appended at [mcp_servers.ljos] in ~/.codex/config.toml, and env_vars passes XDG_RUNTIME_DIR, CODEX_SESSION_ID and CODEX_THREAD_ID. The hooks go in ~/.codex/hooks.json on SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop and SessionEnd. The skill is under ~/.codex/skills. Resume is codex resume --last. Codex runs a hook only after you trust it. Open /hooks and trust each ljos hook, and trust it again after an upgrade rewrites one. Until then the hook does not run. ljos doctor reports an untrusted hook when the trust file has no trusted_hash, or is older than the hooks file.
+Codex. The server is appended at [mcp_servers.ljos] in ~/.codex/config.toml, and env_vars passes XDG_RUNTIME_DIR, CODEX_SESSION_ID and CODEX_THREAD_ID. The hooks go in ~/.codex/hooks.json on SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop and SessionEnd. The skill is under ~/.agents/skills. Resume is codex resume --last. Codex runs a hook only after you trust it. Open /hooks and trust each ljos hook, and trust it again after an upgrade rewrites one. Until then the hook does not run. ljos doctor reports an untrusted hook when the trust file has no trusted_hash, or is older than the hooks file.
 
 $ ljos onboard --harness antigravity
 Antigravity's agy. The server is /mcpServers/ljos in ~/.gemini/config/mcp_config.json. The skill is under ~/.gemini/config/skills. The hooks are the named block ljos in ~/.gemini/config/hooks.json. Start is agy. Resume is agy --continue. The Gemini CLI keeps its own files under ~/.gemini.
@@ -162,7 +167,7 @@ $ ljos onboard --harness grok
 Grok Build. Onboard writes ~/.grok/hooks/ljos.json from the frozen hook file, with the absolute path of ljos filled in: UserPromptSubmit, PostToolUse, PostToolUseFailure, PreToolUse, PreCompact, Stop, SessionEnd and SubagentStop. The server is appended at [mcp_servers.ljos] in ~/.grok/config.toml. The skill is under ~/.grok/skills. Agents go under ~/.grok/agents. Resume is grok --continue.
 
 $ ljos onboard --harness example-host
-Example Host, a shell on a Linux box. Onboard writes the skill under ~/.example-host/skills and an env file named example-host.env beside harnesses.toml. Source that file. Before a prompt, ljos hook --prompt. Before a command, ljos policy --fail-on-deny -- COMMAND. The shape names no MCP server and no hook file.
+Example Host, a shell on a Linux box. Onboard writes the skill under ~/.example-host/skills and an env file named example-host.env beside harnesses.toml. Source that file. Before a prompt, ljos hook --prompt. Before a command, ljos policy -- COMMAND. The shape names no MCP server and no hook file.
 
 $ ljos onboard --harness shell
 The same shell shape under the name shell. The skill goes under ~/.agents/skills. --skills DIR writes the skill there instead. The env file is shell.env beside harnesses.toml.
@@ -207,7 +212,7 @@ $ ljos onboard --harness auggie
 Augment's Auggie CLI, and its editor extensions. The server and the hooks share ~/.augment/settings.json. The skill is under ~/.augment/skills. A hook command has to be a shell script, so onboard writes ~/.augment/ljos-guard-auggie.sh. PreToolUse on launch-process adds a warning to the context.
 
 $ ljos onboard --harness amp
-Sourcegraph's Amp. The server is /amp.mcpServers/ljos in ~/.config/amp/settings.json, and the hooks live in that same file. The skill is under ~/.config/amp/skills. Onboard writes ~/.config/amp/ljos-guard-amp.sh and puts the delegate rule first in amp.permissions, because Amp applies the first rule that matches. The Bash tool rejects with exit 2 and asks with exit 1.
+Sourcegraph's Amp. The server is /amp.mcpServers/ljos in ~/.config/amp/settings.json, and the hooks live in that same file. The skill is under ~/.config/amp/skills. Onboard writes ~/.config/amp/ljos-guard-amp.sh and puts the delegate rule first in amp.permissions, because Amp applies the first rule that matches. A warning goes to stderr, and the command runs.
 
 $ ljos onboard --harness goose
 Block's goose. The server is an extension in ~/.config/goose/config.yaml. The skill is under ~/.agents/plugins/ljos/skills. The PreToolUse hook is ~/.agents/plugins/ljos/hooks/hooks.json.
@@ -225,17 +230,17 @@ $ ljos onboard --harness kilo
 Kilo Code, the VS Code extension. The server is /mcpServers/ljos in ~/.config/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json. The skill is under ~/.kilocode/skills. The shape names no tool hook, so the guard is advisory.
 
 $ ljos onboard --harness aider
-aider. Onboard writes the skill as ~/.aider/ljos-conventions.md and names that file in the read: list of ~/.aider.conf.yml. aider has no MCP client and no tool hook, so the conventions ask it to run ljos policy --fail-on-deny -- CMD before a command.
+aider. Onboard writes the skill as ~/.aider/ljos-conventions.md and names that file in the read: list of ~/.aider.conf.yml. aider has no MCP client and no tool hook, so the conventions ask it to run ljos policy -- CMD before a command.
 </pre>
         <h2>The two verbs an agent runs</h2>
 <pre>ljos sitting &lt;issue&gt;                      # blockers, reclaim, claim, doctor, cards, due, island, playbook, recall, timeline
-ljos finish &lt;issue&gt; --lesson "..." [--outcome &lt;option&gt;]   # remember, fire, complete, learn</pre>
-        <p>One verb opens a sitting in the protocol's order and stops at the first store that does not answer. One closes it. The loop that makes the seat a memory runs every time. It does not wait for someone to remember the steps.</p>
+ljos finish &lt;issue&gt; --lesson "..." [--outcome &lt;option&gt;]   # remember, hand the claim back, learn</pre>
+        <p>One verb opens a sitting in the protocol's order and stops at the first store that does not answer. One ends it, and <code>--close</code> closes the ticket too. The loop that makes the seat a memory runs every time. It does not wait for someone to remember the steps.</p>
         <h2>Cite a deed on a ticket</h2>
 <pre>ljos evidence deed-…
 ljos deed &lt;id&gt; --add deed-…
 ljos recall &lt;id&gt;</pre>
-        <p>Citing a deed names it; the bytes stay in deedar. The ticket stays open until vissue closes it.</p>
+        <p>Citing a deed names it; the bytes stay in deedar. The ticket stays open until <code>ljos finish ID --close</code>.</p>
         <h2>Share the seat across machines</h2>
 <pre>ljos sync --key                     # this machine's age public key
 cat .ljos/sync.toml                 # in the tracker repository
@@ -246,21 +251,22 @@ ljos sync                           # take the others' logs, write this one's</p
         <h2>Merge the tracker by heading</h2>
 <pre>vissue merge-driver --install       # in each clone of the tracker
 git add .gitattributes &amp;&amp; git commit -m "chore: merge issues.org by heading"</pre>
-        <p>Two hosts that edit one <code>issues.org</code> merge by issue, not by line: notes and ballots from both sides are kept, and a state both sides moved takes the later logged move. A field both sides changed some other way keeps yours and is written on the issue as a merge-conflict note. <code>ljos doctor</code> fails the tracker row in a clone that lacks the driver.</p>
-        <h2>Let Jev judge, where a machine allows it</h2>
+        <p>Two hosts that edit one <code>issues.org</code> merge by issue, not by line. Notes, deeds, ballots and tags from both sides are kept, and a state both sides moved takes the later logged move. Any other field both sides changed keeps yours and is written on the issue as a merge-conflict note. So does a state that one side typed by hand and the other moved with a logged time. <code>ljos doctor</code> fails the tracker row in a clone that lacks the driver.</p>
+        <h2>Let a model judge, where a machine allows it</h2>
 <pre>~/.config/ljos/jev.toml
 enabled = true
 key_cmd = ["pass", "show", "api/typesafe/jev"]</pre>
-        <p>Jev is TypeSafe's decision model: it answers yes-or-no, choice and score questions with probabilities, and writes no text. With the file above, three judgments go to it. The prompt hook asks which of up to ten claims bear on the prompt and whether the prompt corrects the agent or puts a choice; the local cross-encoder is then never loaded. <code>ljos vote --as NAME --jev</code> and <code>ljos panel --jev</code> ask for persona ballots, cast one when Jev is sure (confidence 0.8 or above) and write a brief for a subagent when it is not; a panel casts only when every seat is sure and all agree, because personas answered by one model are correlated voters. On <code>Stop</code> and <code>SubagentStop</code> it reads the turn once and holds an agent that claims done beside a red test run, or that puts asked work off. A prompt costs about $0.00004 and a stop $0.00003; <code>monthly_usd</code> caps the month, identical requests are answered from a local cache, and <code>ljos doctor</code> prints the month's calls and spend. With no file, no key or no answer inside two seconds, the local path answers.</p>
+        <p>Jev is TypeSafe's decision model: it answers yes-or-no, choice and score questions with probabilities, and writes no text. With the file above, four decisions go to it. The prompt hook asks which of up to ten claims bear on the prompt, and whether the prompt corrects the agent or puts a choice to it. <code>ljos vote --as NAME --jev</code> and <code>ljos panel --jev</code> ask for persona ballots. <code>Stop</code> and <code>SubagentStop</code> read the turn once and hold an agent that claims done beside a red test run, or that puts asked work off. <code>ljos due --judge</code> weighs the claims whose review is due.</p>
+        <p>Words that look like credentials are taken out of the text before it is sent. A prompt costs about $0.00004 and a stop about $0.00013. <code>monthly_usd</code> caps the month, and <code>ljos doctor --all</code> prints the calls, the spend and why a judge did not answer. With no file, no key or no answer in time, the local path answers, and the prompt hook waits 700&nbsp;ms at most.</p>
         <h2>Fast judges first, personas when it is close</h2>
-        <p>Jev answers in milliseconds with a calibrated probability and no reasoning, and so does a chat model such as <code>openai/gpt-oss-120b</code> on an OpenAI-compatible endpoint. <code>jev.toml</code> names them as <code>[judges.NAME]</code>, <code>[route]</code> says which judges answer each decision, and judges on one decision are pooled: probabilities by the weighted mean of their log-odds, choices by the geometric mean of their distributions.</p>
-        <p>A ballot they leave open goes to the persona whose ballot it is, when the persona has a runner: Claude Code, Codex, Grok Build, Cursor, omp, hermes or Antigravity's <code>agy</code>, on whatever model it runs.</p>
+        <p>The same questions can go to a chat-completions endpoint, hosted or on your machine (<code>backend = "chat"</code>), or to a program of yours, which keeps the request on the machine (<code>backend = "command"</code>). A chat judge answers under a JSON schema, its probability is read from the tokens the model weighed, and it is asked only once <code>usd_per_mtok_in</code> gives it a price. <code>[judges.NAME]</code> adds a judge, and <code>[route]</code> says which judges answer each decision. Two or more on one decision are pooled. <a href="https://leidarljos.github.io/ljos/howto-judge.html">Put the judgments to a model</a> shows each setup, and <a href="https://leidarljos.github.io/ljos/reference-jev.html">Jev settings</a> lists every key.</p>
+        <p>A sure ballot, at confidence 0.8 or above, is recorded as <code>judge:MODEL</code> and not as the persona. A panel casts one such ballot, and only when every persona is sure and all agree, because personas answered by one model are one voter. A ballot they leave open goes to the persona whose ballot it is, when the persona has a runner: Claude Code, Codex, Grok Build, Cursor, omp, hermes or Antigravity's <code>agy</code>, on whatever model it runs.</p>
 <pre>$ ljos persona buildengineer --anchor 0.25 --view "Runs production pipelines." --runner grok
 $ ljos vote surf-ab12 --as buildengineer --jev
 buildengineer: Jev leaned A at confidence 0.61, under the 0.80 cut; not cast.
-  buildengineer reasons in its own session in herdr pane w1:p2
+  buildengineer reasons in its own session in herdr pane w1:p2; then `ljos consensus surf-ab12`
 $ ljos ask buildengineer "why A over B?"</pre>
-        <p>The runner works in the persona's home as the seat named after the persona, so its memories, ballots and trust rows are the persona's. It runs in a pane the person can watch and talk in, opened in the first tool that answers. A <code>[[tool]]</code> table in <code>harnesses.toml</code> comes first, then a herdr workspace when herdr's server is up, then a window of the tmux session <code>ljos-personas</code>. <code>ljos doctor</code> names the tool. A runner that exits non-zero is resumed in its pane, at most three times a minute. It writes its reasoning with <code>vissue note</code> and casts <code>ljos vote --as NAME</code>; consensus weighs the ballot by the persona's trust row, and <code>learn</code> moves it. The runner's <code>[[harness]]</code> table says how it resumes the latest session of a directory (<code>resume = ["grok", "--continue"]</code>), so the next hand-off continues the same conversation, and an open pane takes the next task in place.</p>
+        <p>The runner works in the persona's home as the seat named after the persona, so its memories, ballots and trust rows are the persona's. It runs in a pane the person can watch and talk in, opened in the first tool that answers. A <code>[[tool]]</code> table in <code>harnesses.toml</code> comes first, then a herdr workspace when herdr's server is up, then a window of the tmux session <code>ljos-personas</code>. <code>ljos doctor</code> names the tool. A runner that exits non-zero is resumed in its pane, at most three times a minute. It writes its reasoning with <code>ljos note</code> and casts <code>ljos vote --as NAME</code>; consensus weighs the ballot by the persona's trust row, and <code>learn</code> moves it. The runner's <code>[[harness]]</code> table says how it resumes the latest session of a directory (<code>resume = ["grok", "--continue"]</code>), so the next hand-off continues the same conversation, and an open pane takes the next task in place.</p>
         <h2>Persona panes in any tool</h2>
 <pre>[[tool]]
 name = "mytool"
@@ -280,11 +286,10 @@ ok	agents grok	wrote 5 and removed 0 agent definitions in /home/you/.grok/agents
 type = "command"
 command = "ljos statusline"         # ljos grok · surf-ab12 · 3 due</pre>
         <p>Claude Code takes the same command as its <code>statusLine</code>. A session's line is cached for fifteen seconds.</p>
-        <h2>Push where it is safe, cite where it is not</h2>
-        <p>An asked <code>git push</code> is gated by where it goes, and the forge says whose a remote is: for GitHub, <code>gh api</code> gives the person's push permission, whether the owner is their own account, the collaborators and the releases. The answer is remembered in the pack as a standing claim on <code>repo:OWNER/REPO</code>, so later pushes read the pack, the hook raises it when a command names the repository, and the review clock brings it back. A branch push to the person's own repository with no other collaborator and no release runs. One with releases, other collaborators or an organisation's name runs when the line cites the decision behind it, and the pass is noted on that issue:</p>
-<pre>LJOS_CITE=surf-ab12 git push origin main     # surf-ab12 settles, or closed as a decision
-LJOS_CITE=d-7f3a9c git push origin main      # or a current deed</pre>
-        <p>A remote the person cannot push to, tags, a mirror or a force stay the person's to run. A wrong claim is forgotten with <code>ljos forget ID</code>, and the next push asks the forge again.</p>
+        <h2>A push runs, and a risky one is named</h2>
+        <p>An agent's <code>git push</code> runs, whoever owns the remote. A force push draws the <code>git-force-push</code> warning, and deleting a remote branch draws <code>git-push-delete</code>. A push onto <code>develop</code> or <code>main</code> draws one until the ticket of the sitting has a settled consensus. To hold such a push in one checkout, set this there:</p>
+<pre>git config ljos.requirePushConsensus true</pre>
+        <p>The <code>pre-push</code> hook then stops it until the ticket is settled. For a push that must never happen, protect the branch on the forge as well. The one refusal, for a cloud seat, is on the <a href="/docs/policy/">policy page</a>. <a href="https://leidarljos.github.io/ljos/howto-command-check.html">Choose which branches the push check covers</a>.</p>
       </div>
     </main>
   </div>
