@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harnesses — leiðarljós</title>
-  <meta name="description" content="One MCP entry for any runner; the seat names itself after the client that connects.">
+  <meta name="description" content="One MCP entry for any runner, and a seat named after the runner's session.">
   <link rel="canonical" href="https://leidarljos.github.io/docs/harnesses/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/site.css">
 <script defer src="/theme.js"></script>
   <meta property="og:title" content="Harnesses — leiðarljós">
-  <meta property="og:description" content="One MCP entry for any runner; the seat names itself after the client that connects.">
+  <meta property="og:description" content="One MCP entry for any runner, and a seat named after the runner's session.">
   <meta property="og:url" content="https://leidarljos.github.io/docs/harnesses/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://leidarljos.github.io/og.png">
@@ -251,7 +251,7 @@ ljos sync                           # take the others' logs, write this one's</p
         <h2>Merge the tracker by heading</h2>
 <pre>vissue merge-driver --install       # in each clone of the tracker
 git add .gitattributes &amp;&amp; git commit -m "chore: merge issues.org by heading"</pre>
-        <p>Two hosts that edit one <code>issues.org</code> merge by issue, not by line. Notes, deeds, ballots and tags from both sides are kept, and a state both sides moved takes the later logged move. Any other field both sides changed keeps yours and is written on the issue as a merge-conflict note. So does a state that one side typed by hand and the other moved with a logged time. <code>ljos doctor</code> fails the tracker row in a clone that lacks the driver.</p>
+        <p>Two hosts that edit one <code>issues.org</code> merge by issue, not by line. Notes, deeds, ballots and tags from both sides are kept, and a state both sides moved takes the later logged move. Any other field both sides changed keeps yours and is written on the issue as a merge-conflict note. So does a state that one side typed by hand and the other moved with a logged time. In a clone that lacks the driver, the tracker row of <code>ljos doctor</code> names the command that registers it.</p>
         <h2>Let a model judge, where a machine allows it</h2>
 <pre>~/.config/ljos/jev.toml
 enabled = true

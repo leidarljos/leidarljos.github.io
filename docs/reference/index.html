@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reference — leiðarljós</title>
-  <meta name="description" content="Full ljos CLI and MCP table.">
+  <meta name="description" content="The ljos verbs of a sitting, on the command line and over MCP.">
   <link rel="canonical" href="https://leidarljos.github.io/docs/reference/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/site.css">
 <script defer src="/theme.js"></script>
   <meta property="og:title" content="Reference — leiðarljós">
-  <meta property="og:description" content="Full ljos CLI and MCP table.">
+  <meta property="og:description" content="The ljos verbs of a sitting, on the command line and over MCP.">
   <meta property="og:url" content="https://leidarljos.github.io/docs/reference/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://leidarljos.github.io/og.png">
@@ -89,11 +89,12 @@
             <tr><td><code>ljos hook</code></td><td>policyd, pack</td><td>On PreToolUse: ljos-policyd, then your rules; a match adds one warning and the command runs. On a prompt: pack text.</td></tr>
             <tr><td><code>ljos cards</code></td><td>cards</td><td>Read <code>USER.md</code> / <code>MEMORY.md</code>. Never writes.</td></tr>
             <tr><td><code>ljos policy -- ARGV</code></td><td>policyd</td><td>Prints what the check says. Runs nothing. A force push is named, and it runs.</td></tr>
-            <tr><td><code>ljos consensus ID</code></td><td>consensus crate</td><td>DeGroot / ODE over the ballots. <code>--compare</code> also runs <code>vissue consensus</code>.</td></tr>
+            <tr><td><code>ljos consensus ID</code></td><td>consensus crate</td><td>What the ballots decide for a push, then a weighted settle as advice. <code>--compare</code> also runs <code>vissue consensus</code>.</td></tr>
           </tbody>
         </table>
+        <p class="quiet">Every verb and flag: the <a href="https://leidarljos.github.io/ljos/reference-commands.html">ljos command reference</a>.</p>
         <h2>MCP</h2>
-        <p><code>ljos-mcp</code> execs <code>ljos</code>. Tool names match the verbs, including <code>ljos_vote</code>. Each window starts a server of its own unless you <a href="https://leidarljos.github.io/ljos/howto-shared-server.html">run one server for every window</a>, where a write names its <code>seat</code>.</p>
+        <p><code>ljos-mcp</code> execs <code>ljos</code>. Tool names match the verbs, including <code>ljos_vote</code>. Each window starts a server of its own unless you <a href="https://leidarljos.github.io/ljos/howto-shared-server.html">run one server for every window</a>, where a write names its <code>seat</code>. A server lists a core set of tools; <code>LJOS_MCP_TOOLS=all</code> lists every one, and the <a href="https://leidarljos.github.io/ljos/reference-mcp.html">tool reference</a> has them.</p>
         <table>
           <thead><tr><th>Tool</th><th>Arguments</th><th>Does</th></tr></thead>
           <tbody>
@@ -108,7 +109,7 @@
             <tr><td><code>ljos_complete</code></td><td><code>node</code></td><td>Complete a claimdag node. The ticket stays open.</td></tr>
             <tr><td><code>ljos_cards</code></td><td>—</td><td>Read-only cards.</td></tr>
             <tr><td><code>ljos_policy</code></td><td><code>argv</code></td><td>Prints the argv verdict. Runs nothing.</td></tr>
-            <tr><td><code>ljos_consensus</code></td><td><code>id</code></td><td><code>ljos-consensus</code> over the ballots. <code>--compare</code> also runs the tracker verb.</td></tr>
+            <tr><td><code>ljos_consensus</code></td><td><code>issue</code>, optional <code>compare</code></td><td>The same answer as the command. <code>compare</code> adds the tracker's own settle.</td></tr>
           </tbody>
         </table>
         <h2>Install the seat</h2>

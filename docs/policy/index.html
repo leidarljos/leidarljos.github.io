@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Policy — leiðarljós</title>
-  <meta name="description" content="Which shell commands an agent may run: four layers judge each command before it runs, the first refusal stands, and the person approves the ones that ask.">
+  <meta name="description" content="Before an agent's shell command runs, ljos names the risk a rule finds, and the command runs. What the rules cover, and what they cannot see.">
   <link rel="canonical" href="https://leidarljos.github.io/docs/policy/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/site.css">
   <script defer src="/theme.js"></script>
   <meta property="og:title" content="Policy — leiðarljós">
-  <meta property="og:description" content="Which shell commands an agent may run, and who decides.">
+  <meta property="og:description" content="Which rules name the risk of a shell command, and what they cannot see.">
   <meta property="og:url" content="https://leidarljos.github.io/docs/policy/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://leidarljos.github.io/og.png">
@@ -98,7 +98,7 @@
                 <ul>
                   <li>A script the agent wrote and then runs: <code>bash build.sh</code> draws no warning, whatever the file contains.</li>
                   <li>A command built from an encoded string or a variable at run time.</li>
-                  <li>Tool calls that are not shell commands, such as a web fetch.</li>
+                  <li>Most tool calls that are neither a shell command nor a file edit, such as a web fetch.</li>
                   <li>Anything on a runner where the hook is not installed.</li>
                 </ul>
               </div>
@@ -125,7 +125,7 @@ allow	warn	git-force-push	a force push rewrites a published branch
             <pre>$ echo '{"hook_event_name":"PreToolUse","tool_input":{"command":"git push --force origin topic"}}' | ljos hook
 ...
 {"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"allow\twarn\tgit-force-push\ta force push rewrites a published branch"}}</pre>
-            <p>The runner's own settings come first: a command they deny never reaches the hook. Each warning leaves a row in a log, and <code>ljos digest</code> counts them.</p>
+            <p>The runner's own settings come first: a command they deny never reaches the hook. Each warning leaves a row in a log, and <code>ljos digest</code> counts them. For a few commands the answer is the same command in a fixed form, such as one through <code>uv run</code>: the fixed one runs, and a note names both. <code>rewrite = false</code> in the repository's <code>ljos.toml</code> turns that off.</p>
           </section>
           <section>
             <h2>Without the binary</h2>
