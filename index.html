@@ -80,7 +80,7 @@
       <header class="hero-journal">
         <h1>Write one claim. Search it back.</h1>
         <p class="rule" aria-hidden="true"></p>
-        <p class="lead">ljos gives coding agents a memory, a work tracker, and a warning on every shell command. Claude Code, Codex, Cursor, and opencode are such agents, and so is <a href="/docs/harnesses/">Antigravity's <code>agy</code></a>. It writes one claim when you say Remember: or Prefer:, then searches that claim back. At session end it reads the transcript and keeps up to five sentences. That read is on by default. Set <code>LJOS_EXTRACT=off</code> to turn it off. Memory stays on your machine unless you turn Jev on.</p>
+        <p class="lead">ljos gives coding agents a memory, a work tracker, and a warning on a risky shell command. Claude Code, Codex, Cursor, and opencode are such agents, and so is <a href="/docs/harnesses/">Antigravity's <code>agy</code></a>. It writes one claim when you say Remember: or Prefer:, then searches that claim back. At session end it reads the transcript and keeps up to five sentences. That read is on by default. Set <code>LJOS_EXTRACT=off</code> to turn it off. Memory stays on your machine unless you turn Jev on.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="/docs/start/">Write one claim</a>
           <a class="btn btn-ghost" href="/docs/sit/">How sitting works</a>
@@ -270,9 +270,9 @@ ljos search fuse</pre>
         { cmd: "ljos sitting demo-k29f --verbose",
           out: "== blockers\n== reclaim\n== claim\ngen=2\n== doctor\n== cards\n== due\n== island\n== playbook\n== recall\n== timeline" },
         { cmd: "ljos remember \"the default fuse is CombMNZ\"",
-          out: "8e3e78270cd4…\tlesson\tdue 2026-10-10T21:56:09Z\tthe default fuse is CombMNZ\nstanding: the hook shows it from the next prompt it bears on" },
-        { cmd: "ljos policy -- git push --force",
-          out: "git push --force\nask: a force push rewrites shared history; the agent asks you first (rule: built-in push)" }
+          out: "remembered (lesson): the default fuse is CombMNZ\n  id 1b681718, next review 2026-12-26 02:28 -06:00\nsaved as a standing lesson; run `ljos search \"QUERY\"` to read it" },
+        { cmd: "ljos policy -- git push --force origin topic",
+          out: "git push --force origin topic\nallow\twarn\tgit-force-push\ta force push rewrites a published branch" }
       ];
       var el = document.getElementById("term-out");
       var tabs = document.querySelectorAll(".term-tabs button");
@@ -285,7 +285,7 @@ ljos search fuse</pre>
         el.innerHTML = body
           .replace(/^\$ /m, "<span class=\"p\">$ </span>")
           .replace(/^ljos:/m, "<span class=\"ok\">ljos:</span>")
-          .replace(/^(ask: a force push.*)$/m, "<span class=\"bad\">$1</span>");
+          .replace(/^(allow\twarn.*)$/m, "<span class=\"bad\">$1</span>");
         if (!typed) el.innerHTML += "<span class=\"caret\" aria-hidden=\"true\"></span>";
         tabs.forEach(function (b, k) { b.setAttribute("aria-selected", k === n ? "true" : "false"); });
       }

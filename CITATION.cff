@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it using the metadata from this file.
 title: leidarljos.github.io
-version: "0.1.2"
-date-released: "2026-12-18"
+version: "0.1.3"
+date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/leidarljos/leidarljos.github.io"
 url: "https://leidarljos.github.io/"

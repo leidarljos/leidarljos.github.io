@@ -5,14 +5,14 @@
 [[file:index.org][Back to the field]]
 
 #+begin_src console
-$ uvx ljos-policyd check -- uv run pytest
+$ ljos-policyd check -- uv run pytest
 allow
 $ ljos-policyd capnp -- true | wc -c
-40
+48
 #+end_src
 
 The typed verdict is Cap'n PolicyDecision (phronesis; Ali Akber Saifee /
-indynull, HaoZeke). A Janet pack can deny more after that verdict:
+indynull, HaoZeke). A Janet pack can add rules after that verdict:
 
 #+begin_src janet
 (defn check [argv]
@@ -21,31 +21,31 @@ indynull, HaoZeke). A Janet pack can deny more after that verdict:
 #+end_src
 
 =ljos-policyd check -- argv= is the TCB when the binary is on =PATH=
-(or =POLICYD_BIN=). It prints =allow= or =deny=. =capnp= writes the
-packed message. The harness hook and =ljos policy= call it. The Janet
-pack may only deny more.
+(or =POLICYD_BIN=). It prints =allow=, and the rule with one warning when
+a rule matches. =capnp= writes the packed message. The harness hook and
+=ljos policy= call it. A hit in the Janet pack is one more warning.
 
 =ljos policy -- argv= prints the line, then the TCB verdict if the
 binary answered, then any pack rule that matches, then what the pack
 knows that bears on it. The binary prints a verdict. Pack rules stay
-in packset. A missing binary leaves the line open unless
-=POLICYD_REQUIRED=1=. Doctor names the row.
+in packset. Without the binary the command runs with no warning from
+it, and doctor names the row.
 
-=ljos hook= on =PreToolUse= is the same gate. A deny is a blocked tool
-call. A force push asks, and the command does not run until you agree:
+=ljos hook= on =PreToolUse= is the same check. The warning joins the
+agent's context, and the command runs:
 
 #+begin_src console
-$ echo '{"hook_event_name":"PreToolUse","tool_input":{"command":"git push --force"}}' | ljos hook
-{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"a force push rewrites shared history; the agent asks you first (ljos rule `built-in push`)"}}
+$ echo '{"hook_event_name":"PreToolUse","tool_input":{"command":"git push --force origin topic"}}' | ljos hook
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"allow\twarn\tgit-force-push\ta force push rewrites a published branch"}}
 #+end_src
 
 On a prompt it searches and holds pack text; =PostToolUse= emits it.
-Nothing to say on a prompt is no output. A TCB deny still blocks.
+Nothing to say on a prompt is no output.
 =ljos onboard= installs it on a runner's tool-call and prompt events.
 When the session ends, the memories the hook injected during it fire
 together, so what served one sitting is wired for the next.
 
-Law can live in the pack: =ljos rule 'PATTERN' --verdict deny|ask --why "..."= writes a glob over the command line with a verdict, and the hook returns it as the runner's permission decision while =ljos policy= prints it beside the line. A rule is memory: dated, supersedable, exported in handovers.
+Law can live in the pack: =ljos rule 'PATTERN' --verdict deny|ask --why "..."= writes a glob over the command line with a reason. The hook and =ljos policy= print the reason as a warning, and the verdict is a label that =ljos rules= lists. A rule is memory: dated, supersedable, exported in handovers.
 
 A pack rule is tried on the whole line and on each command the line
 runs. The line splits on =&&=, =||=, =;=, =|= and =&= outside quotes,

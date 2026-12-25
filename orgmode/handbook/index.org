@@ -26,5 +26,6 @@ contract, and the failure that looks like success.
 - [[file:accession.org][Accession]] -- The pin is an accession
 - [[file:session.org][Session]] -- The ticket stays open
 - [[file:agreement.org][Agreement]] -- The settle is the consensus
+- [[file:handover.org][Handover]] -- The receiver checks the bag
 - [[file:argv.org][Argv]] -- A check is the argv verdict; memory at the point of action
 - [[https://leidarljos.github.io/docs/compare/][Compare]] -- A memory engine is one habitat

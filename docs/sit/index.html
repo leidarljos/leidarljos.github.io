@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sit and finish — leiðarljós</title>
-  <meta name="description" content="ljos sitting opens. ljos finish closes. The ticket stays open until vissue closes it.">
+  <meta name="description" content="One tutorial on scratch stores: open a ticket, sit it, cite a deed, settle a vote, keep a lesson, hand the work over.">
   <link rel="canonical" href="https://leidarljos.github.io/docs/sit/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/site.css">
 <script defer src="/theme.js"></script>
   <meta property="og:title" content="Sit and finish — leiðarljós">
-  <meta property="og:description" content="ljos sitting opens. ljos finish closes.">
+  <meta property="og:description" content="Open a ticket, sit it, cite a deed, settle a vote, keep a lesson, hand the work over.">
   <meta property="og:url" content="https://leidarljos.github.io/docs/sit/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://leidarljos.github.io/og.png">
@@ -57,8 +57,8 @@
     <main id="main">
       <div class="page">
         <header class="intro">
-          <h1>Open a ticket. Print the island.</h1>
-          <p class="lead">An island is the cluster of linked claims this task activates. The ticket stays open until vissue closes it.</p>
+          <h1>Work one ticket from open to handover.</h1>
+          <p class="lead">One question, asked on scratch stores: a sitting recalls what the seat knows, two seats settle the answer, and the finished work leaves in a directory another machine can check.</p>
         </header>
         <ul class="subnav" aria-label="Docs">
           <li><a href="/docs/">Overview</a></li>
@@ -72,52 +72,97 @@
         </ul>
         <div class="walk">
           <section>
-            <h2>1. Point at scratch stores</h2>
-            <p>A first sitting should not touch a live tracker. Make an empty tracker directory in a fresh scratch directory, export the roots, start the pack writer, and ask doctor. A tracker is a directory holding <code>Software/</code> or a <code>vissue.toml</code>. <code>mktemp -d</code> gives a directory only you own; a fixed <code>/tmp</code> path can be another user's or left over from an earlier run, and <code>git init</code> then fails on its config lock. The tracker commits every change, so git needs an identity (<code>git config --global user.email</code>), or the commit is refused with <code>Author identity unknown</code>.</p>
+            <h2>1. Install</h2>
+            <pre>$ curl -fsSLO https://github.com/leidarljos/ljos/releases/latest/download/install.sh &amp;&amp; sh install.sh
+...
+$ export PATH="$HOME/.local/bin:$PATH"
+$ git config --global user.name "Your Name"
+$ git config --global user.email "you@example.com"</pre>
+            <p>With <code>cargo</code>, <code>cargo install --locked ljos packset vissue-cli vissue-mcp deedar-cli claimdag-cli ljos-policyd ljos-consensus</code> builds the same programs. The tracker commits every change, so git needs a name and an address.</p>
+          </section>
+          <section>
+            <h2>2. Point at scratch stores</h2>
+            <p>A first sitting should not touch a live tracker. A tracker is a directory that holds <code>Software/</code> or a <code>vissue.toml</code>. The pack here has a home and a port of its own, so a pack you already run is left alone.</p>
             <pre>$ seat=$(mktemp -d) &amp;&amp; mkdir -p "$seat/tracker/Software" "$seat/deeds"
 $ git -C "$seat/tracker" init -q &amp;&amp; cd "$seat"
 $ export VISSUE_ROOT="$seat/tracker" DEEDAR_URL="file://$seat/deeds"
-$ export CLAIMDAG_DIR="$seat/claims" PACKSET_URL=http://127.0.0.1:18761
-$ packsetd --port 18761 --home "$seat/pack" &amp;
-$ ljos doctor</pre>
+$ export CLAIMDAG_DIR="$seat/claims" PACKSET_HOME="$seat/pack" PACKSET_PORT=18761
+$ export LJOS_SEAT=ada
+$ packset ensure
+packset: listening on 127.0.0.1:18761
+...</pre>
           </section>
           <section>
-            <h2>2. Make a ticket and sit it</h2>
-            <p><code>sitting</code> prints its sections in order and stops at the first store that does not answer: blockers, reclaim, claim, doctor, cards, due, the island the title activates, the playbook it binds, recall, then timeline. When <code>.ljos/sync.toml</code> names a scope, sync is printed after doctor and the other machines' sealed logs are taken before the island is walked. A repository with no such file says nothing about sync. On a decision issue the panel section writes one brief per persona the title names; each brief starts a subagent that casts one ballot as that persona, and <code>finish --close</code> refuses a decision with fewer than two ballots. When the tracker is a git checkout, the claim is committed and pushed, so another host sees who holds the ticket. After the sitting, read each due row and run <code>ljos graded ID</code> (or <code>--lapsed</code>). The clock does not move until you grade.</p>
-            <p><code>--assignee</code> is for a named worker. Left off, or given as a pronoun (<code>you</code>, <code>seat</code>, <code>agent</code>), the holder is this conversation's: the seat tagged with its process, the same in the runner's tools and its shells (<code>ljos seat</code> prints it). Occupancy is <code>holder:issue</code>, so two conversations do not share one slot and a second sitting does not release the first.</p>
-            <pre>$ id=$(vissue create -p demo "Ship the fuse change?" -q)
+            <h2>3. Open a ticket and sit it</h2>
+            <pre>$ id=$(ljos file "Ship the fuse change?" -p demo -t decision --options ship,hold)
+...
 $ ljos sitting $id
-== blockers
-== reclaim
-== claim
+tracker: demo-... STARTED under ada
 ...
-== timeline</pre>
+demo-... is yours. `ljos finish demo-... --lesson "..."` closes the sitting; `ljos sitting demo-... --verbose` prints every section.</pre>
+            <p>A sitting takes its sections in order and stops at the first store that does not answer: blockers, reclaim, claim, doctor, cards, due, the island of linked memories the title activates, the playbook it binds, recall, then timeline. When <code>.ljos/sync.toml</code> names a scope, sync follows doctor. A repository with no such file says nothing about sync. The cards, <code>USER.md</code> and <code>MEMORY.md</code>, are read and never written.</p>
+            <p>The holder is the seat, or the name <code>--assignee</code> gives. Two seats can hold two tickets at once, and a second sitting does not release the first. When the tracker has a remote, the claim is pushed, so another machine sees who holds the ticket.</p>
           </section>
           <section>
-            <h2>3. Cite what the work produced</h2>
-            <p>A deed is frozen bytes. The ticket cites the accession. Citing a deed names it; the bytes stay in deedar.</p>
+            <h2>4. Cite what the work produced</h2>
             <pre>$ echo 'fn main() {}' &gt; patch.rs
-$ deedar create file --name "the fuse patch" --path patch.rs --agent you
-$ ljos deed $id --add deed-file-the-fuse-patch</pre>
-          </section>
-          <section>
-            <h2>4. Finish</h2>
-            <p>A lesson an agent writes is a proposal until it is accepted: finish prints its id, and <code>ljos accept ID</code> makes it live. The island fires when its seeds agree. The session node completes. An outcome, when named, rewrites trust. The ticket keeps its state until <code>ljos finish $id --close</code> or the tracker closes it. When the tracker is a git checkout, finish commits the ticket's file and pushes it, and the last line says which; this scratch tracker has no remote, so the push is refused and the commit stays local. A closure that stays in one working tree does not exist for any other host.</p>
-            <pre>$ ljos finish $id --lesson "The fuse patch shipped as one file. Nothing else moved."
-proposed 1735... as agent-derived; `ljos accept 1735...` writes it
+$ deedar create file --name "the fuse patch" --path patch.rs --agent ada
+id=deed-file-the-fuse-patch kind=file name=the fuse patch
 ...
-completed the session node for demo-... as done
-the ticket demo-... keeps its state; `ljos finish demo-... --close` or `vissue update demo-... -s DONE` closes it when the work is accepted
-tracker git: committed chore(issues): demo-... finished; push refused: fatal: No configured push destination.
-$ ljos accept 1735...</pre>
+$ ljos deed $id --add deed-file-the-fuse-patch
+demo-...: deeds += deed-file-the-fuse-patch
+...</pre>
+            <p>A deed is frozen bytes, and the ticket cites its accession. Citing a deed names the bytes. It does not merge them anywhere.</p>
           </section>
           <section>
-            <h2>5. Clean up</h2>
-            <p>The scratch seat is one directory and the pack writer started in step 1. Stop the writer and remove the directory, and the next run starts clean on the same port.</p>
-            <pre>$ kill %1 &amp;&amp; rm -rf "$seat"</pre>
+            <h2>5. Settle the question</h2>
+            <p>Two more seats look at the deed, and each casts one ballot. A later ballot from the same seat replaces its first.</p>
+            <pre>$ LJOS_SEAT=grace ljos vote $id --for ship
+demo-...: grace voted ship
+...
+$ LJOS_SEAT=alan ljos vote $id --for ship
+demo-...: alan voted ship
+demo-...: 2 votes from 1 option
+...
+$ ljos consensus $id
+verdict: the ballots pick ship, and that clears a push onto `develop` or `main`.
+...
+  holds: ship (1.000 of the group's weight)</pre>
+            <p>The verdict counts ballots. The settle below it weighs each voter by the trust the pack holds, which is equal until <code>ljos learn</code> records how a question turned out.</p>
+          </section>
+          <section>
+            <h2>6. Finish, and find the lesson again</h2>
+            <pre>$ ljos finish $id --lesson "The fuse patch shipped as one file. Nothing else moved."
+remembered the lesson ...
+sitting ended; ticket demo-... is still open
+$ ljos search "fuse patch"
+...
+  The fuse patch shipped as one file. Nothing else moved.
+...</pre>
+            <p>Finishing is not closing: the sitting ends, and the ticket stays open until the work is accepted. The lesson is stored as written and gets a review date. <code>ljos due</code> lists it on that day, and <code>ljos graded ID</code> moves the date.</p>
+          </section>
+          <section>
+            <h2>7. Hand the work over</h2>
+            <pre>$ ljos handover --out "$seat/bag" --issue $id
+...
+$ ljos receive "$seat/bag"
+...
+1 deeds proven against a log of 1 entries, root ...</pre>
+            <p>The directory holds the ticket, the deed with its proof and the memories. Send it by any means. <code>receive</code> checks that every file arrived as it was written and that the sender's log holds the deed, and <code>--import</code> takes the memories in from a sender whose key you accept.</p>
+          </section>
+          <section>
+            <h2>8. Close and clean up</h2>
+            <pre>$ ljos finish $id --close
+...
+closed the ticket demo-... as DONE
+...
+$ packset stop
+packset: stopped ...
+$ cd &amp;&amp; rm -rf "$seat"</pre>
+            <p><code>--close</code> refuses a decision that has fewer than two ballots.</p>
           </section>
         </div>
-        <p class="quiet">Agreement is <code>ljos consensus</code> over <a href="https://leidarljos.github.io/consensus/">ljos-consensus</a> on crates.io. The seat crate walks the same loop: <a href="https://leidarljos.github.io/ljos/getting-started.html">ljos getting started</a>. Field note: <a href="/handbook/session/">completing is not closing</a>.</p>
+        <p class="quiet">Each step in depth: <a href="https://leidarljos.github.io/ljos/howto.html">the ljos how-to guides</a>. How a settle is computed: <a href="https://leidarljos.github.io/consensus/">consensus</a>. Field note: <a href="/handbook/session/">completing is not closing</a>.</p>
       </div>
     </main>
   </div>
