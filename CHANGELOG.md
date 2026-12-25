@@ -7,6 +7,23 @@ All notable changes to `leidarljos.github.io` are documented in this file.
 ### Added
 
 - The accession note says that a citation is not a merge.
+- The runner page and the reference link the guide to one MCP server for every window.
+- The policy page shows a rule pattern with an exception after `unless`, names the git setting that makes a checkout hold a push, and links the page with every rule.
+- `demo/record.sh` records both casts of the demo.
+
+### Changed
+
+- The first screen of the home page has the question ljos answers, the install line, what the first command prints and the way to the tutorial.
+- The recorded demo shows one idea per screen: a lesson, the hook that brings it back, the command check, one holder per ticket, and finish. No lesson waits for a yes.
+- The judge text on the runner page is two short sections that link the guide.
+
+### Fixed
+
+- The pages say what writes a memory: you, a standing choice or a correction in a prompt, an agent, and the end of a session, which leaves unverified notes. An agent's lesson is stored at once and marked as an agent's.
+- `ljos remember` queues the lesson when no memory server answers, and the next search saves it.
+- A push onto a protected branch draws a warning and runs.
+- `ljos finish` hands the claim back and leaves the ticket open, mail takes the start of a message id, and `ljos consensus` says first what the ballots decide for a push.
+- The seat comes from the runner's session, and a bare `ljos onboard` sets up every runner it finds.
 
 ## 0.1.3 - 2026-12-25
 
