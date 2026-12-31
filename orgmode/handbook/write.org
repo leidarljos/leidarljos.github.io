@@ -4,18 +4,18 @@
 
 [[file:index.org][Back to the field]]
 
-=ljos remember= POSTs one lesson to =/v1/atoms=. =ljos prefer= POSTs one preference. The writer is found on =127.0.0.1:8761= with nothing set; =packset ensure= starts one. A writer that is down is an error, never an empty pack.
+=ljos remember= posts one lesson to =/v1/atoms=. =ljos prefer= posts one preference. The writer is found on =127.0.0.1:8761= with nothing set; =packset ensure= starts one. A writer that is down is an error, never an empty pack.
 
-The seat's memory is one workspace, =seat=, from any directory. The pack's own command line keys a workspace to the git remote of the directory it stands in; the seat does not, because a seat is one memory across every repository it works in. =PACKSET_WORKSPACE= names another on purpose. Search is GET =/v1/search= on the seat's workspace. It does not open a deed. A transcript is not a source. If you did not say =Remember:= or =Prefer:=, the pack did not change.
+The seat uses one shared workspace, =seat=, from any directory. Whereas the standalone pack CLI keys a workspace to each repository's git remote, the seat shares memory across every repository. Set =PACKSET_WORKSPACE= to select another workspace on purpose. Search sends =GET /v1/search= on the seat's workspace without opening any deed. An explicit =Remember:= or =Prefer:= act updates the pack; raw transcripts stay unindexed.
 
 Every recalled memory carries its age (=[lesson, 3 weeks ago]=), and the hook's lessons run oldest to newest behind the preferences; read them as a timeline, a later one revises an earlier one. =ljos timeline ISSUE= is the tracker's logbook, the cited deeds and the activated memories as one dated list, oldest first, with the gap between lines. =ljos search TOPIC --as-of TIME= is the pack as it stood then.
 
-A lesson that rewrites an earlier one (same opening words, a new object) closes the earlier one's window on arrival, and =remember= says so. =ljos consolidate= runs the same rule over what is already held and reports the pairs; =--apply= closes them. Run it after =ljos receive --import=.
+When a lesson rewrites an earlier one (same opening words, a new object), =remember= closes the earlier window on arrival and reports the revision. =ljos consolidate= runs the same rule over what is already held and reports the pairs; =--apply= closes them. Run it after =ljos receive --import=.
 
 =ljos island CUE= is what a task touches; =ljos hubs= is what the pack turns on by its own links, a weighted PageRank over them: the natural list to pin, to review first, or to carry when the whole pack is too much.
 
 Every claim enters the review clock on write. =ljos due= lists what is due and ends with one line on the clock; =ljos graded ID= moves it. A claim never graded sinks in search as its retrievability falls.
 
-If =packset status= says up and remember hangs or returns 400, the writer is wedged. =packset stop=, then =packset ensure=. Do not dump the sitting into a card.
+If =packset status= reports up while a claim write hangs or search returns 400, the writer is wedged. Run =packset stop= and then =packset ensure=, leaving the sitting log out of the card files.
 
 [[https://leidarljos.github.io/docs/privacy/][Privacy-of-write]]

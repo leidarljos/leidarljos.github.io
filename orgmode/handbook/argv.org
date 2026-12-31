@@ -20,12 +20,12 @@ indynull, HaoZeke). A Janet pack can add rules after that verdict:
     (deny "sudo")))
 #+end_src
 
-=ljos-policyd check -- argv= is the TCB when the binary is on =PATH=
+=ljos-policyd check -- argv= is the trusted computing base when the binary is on =PATH=
 (or =POLICYD_BIN=). It prints =allow=, and the rule with one warning when
-a rule matches. =capnp= writes the packed message. The harness hook and
+a rule matches. =capnp= writes the packed message. The runner hook and
 =ljos policy= call it. A hit in the Janet pack is one more warning.
 
-=ljos policy -- argv= prints the line, then the TCB verdict if the
+=ljos policy -- argv= prints the line, then the trusted computing base verdict if the
 binary answered, then any pack rule that matches, then what the pack
 knows that bears on it. The binary prints a verdict. Pack rules stay
 in packset. Without the binary the command runs with no warning from
@@ -39,7 +39,7 @@ $ echo '{"hook_event_name":"PreToolUse","tool_input":{"command":"git push --forc
 {"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"allow\twarn\tgit-force-push\ta force push rewrites a published branch"}}
 #+end_src
 
-On a prompt it searches and holds pack text; =PostToolUse= emits it.
+On a prompt it searches and buffers pack text; =PostToolUse= emits it.
 Nothing to say on a prompt is no output.
 =ljos onboard= installs it on a runner's tool-call and prompt events.
 When the session ends, the memories the hook injected during it fire
@@ -51,13 +51,13 @@ A pack rule is tried on the whole line and on each command the line
 runs. The line splits on =&&=, =||=, =;=, =|= and =&= outside quotes,
 and leading =NAME=value= assignments and =sudo=, =env=, =time=, =nohup=
 come off, so =cd repo && git push= meets =git push*= and a commit message
-that names a command does not. A pattern that says =re:=, or carries
+mentioning a command does not. A pattern that says =re:=, or carries
 =\b=, =\s=, =\d=, =\w= or an alternation group, is a regular expression
 anchored at the command's start.
 
-Edit a pack rule only when argv law itself changes. Do not write
-comments, dates, ticket ids, or sitting notes into it. If the binary
-is down, leave the pack rules alone.
+Edit a pack rule only when argv law itself changes. Keep comments,
+dates, ticket ids, and sitting notes out of it. If the binary is down,
+leave the pack rules alone.
 
 Other projects may speak one habitat and ignore =ljos=.
 

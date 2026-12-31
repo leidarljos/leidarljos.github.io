@@ -11,21 +11,21 @@ contract, and the failure that looks like success.
 - vissue :: The graph and the agreement. Docs: [[https://leidarljos.github.io/vissue][vissue]].
 - claimdag :: Work for this sitting. The ticket stays open until vissue closes it.
 - policyd :: Argv law is the command-line verdict. =ljos policy= prints the line.
-  =ljos-policyd= is the TCB when it is on =PATH= or =POLICYD_BIN=.
+  =ljos-policyd= is the trusted computing base when it is on =PATH= or =POLICYD_BIN=.
   A check is the argv verdict. =ljos hook= injects memory at the
   point of action. Docs: [[https://leidarljos.github.io/ljos-policyd/][ljos-policyd]].
-- consensus :: DeGroot / Friedkin–Johnsen. The settle is the consensus.
+- consensus :: DeGroot / Friedkin-Johnsen. The settle is the consensus.
 
 * Notes
 :PROPERTIES:
 :CUSTOM_ID: notes
 :END:
 
-- [[file:write.org][Write]] -- Remember is a speech act
-- [[file:cards.org][Cards]] -- Overflow is an error
-- [[file:accession.org][Accession]] -- The pin is an accession
-- [[file:session.org][Session]] -- The ticket stays open
-- [[file:agreement.org][Agreement]] -- The settle is the consensus
-- [[file:handover.org][Handover]] -- The receiver checks the bag
-- [[file:argv.org][Argv]] -- A check is the argv verdict; memory at the point of action
-- [[https://leidarljos.github.io/docs/compare/][Compare]] -- A memory engine is one habitat
+- [[file:write.org][Write]]: Remember is a speech act
+- [[file:cards.org][Cards]]: Overflow is an error
+- [[file:accession.org][Accession]]: The pin is an accession
+- [[file:session.org][Session]]: The ticket stays open
+- [[file:agreement.org][Agreement]]: The settle is the consensus
+- [[file:handover.org][Handover]]: The receiver checks the bag
+- [[file:argv.org][Argv]]: A check is the argv verdict; memory at the time of action
+- [[https://leidarljos.github.io/docs/compare/][Compare]]: A memory engine is one habitat
