@@ -59,11 +59,11 @@
 </p>
 
 <p>
-<code>ljos remember</code> POSTs one lesson to <code>/v1/atoms</code>. <code>ljos prefer</code> POSTs one preference. The writer is found on <code>127.0.0.1:8761</code> with nothing set; <code>packset ensure</code> starts one. A writer that is down is an error, never an empty pack.
+<code>ljos remember</code> posts one lesson to <code>/v1/atoms</code>. <code>ljos prefer</code> posts one preference. The writer is found on <code>127.0.0.1:8761</code> with nothing set; <code>packset ensure</code> starts one. A writer that is down is an error, never an empty pack.
 </p>
 
 <p>
-The seat's memory is one workspace, <code>seat</code>, from any directory. The pack's own command line keys a workspace to the git remote of the directory it runs in; the seat keeps one shared memory across every repository it works in. <code>PACKSET_WORKSPACE</code> names another on purpose. Search is GET <code>/v1/search</code> on the seat's workspace. It does not open a deed. A transcript is not a source. If you did not say <code>Remember:</code> or <code>Prefer:</code>, the pack did not change.
+The seat uses one shared workspace, <code>seat</code>, from any directory. Whereas the standalone pack CLI keys a workspace to each repository's git remote, the seat shares memory across every repository. Set <code>PACKSET_WORKSPACE</code> to select another workspace on purpose. Search sends <code>GET /v1/search</code> on the seat's workspace without opening any deed. An explicit <code>Remember:</code> or <code>Prefer:</code> act updates the pack; raw transcripts stay unindexed.
 </p>
 
 <p>
@@ -71,7 +71,7 @@ Every recalled memory carries its age (<code>[lesson, 3 weeks ago]</code>), and 
 </p>
 
 <p>
-A lesson that rewrites an earlier one (same opening words, a new object) closes the earlier one's window on arrival, and <code>remember</code> says so. <code>ljos consolidate</code> runs the same rule over what is already held and reports the pairs; <code>--apply</code> closes them. Run it after <code>ljos receive --import</code>.
+When a lesson rewrites an earlier one (same opening words, a new object), <code>remember</code> closes the earlier window on arrival and reports the revision. <code>ljos consolidate</code> runs the same rule over what is already held and reports the pairs; <code>--apply</code> closes them. Run it after <code>ljos receive --import</code>.
 </p>
 
 <p>
@@ -83,7 +83,7 @@ Every claim enters the review clock on write. <code>ljos due</code> lists what i
 </p>
 
 <p>
-If <code>packset status</code> says up and remember hangs or returns 400, the writer is wedged. <code>packset stop</code>, then <code>packset ensure</code>. Do not dump the sitting into a card.
+If <code>packset status</code> reports up while a claim write hangs or search returns 400, the writer is wedged. Run <code>packset stop</code> and then <code>packset ensure</code>, leaving the sitting log out of the card files.
 </p>
 
 <p>
