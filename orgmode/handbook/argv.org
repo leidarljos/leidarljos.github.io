@@ -22,7 +22,7 @@ indynull, HaoZeke). A Janet pack can add rules after that verdict:
 
 =ljos-policyd check -- argv= is the TCB when the binary is on =PATH=
 (or =POLICYD_BIN=). It prints =allow=, and the rule with one warning when
-a rule matches. =capnp= writes the packed message. The harness hook and
+a rule matches. =capnp= writes the packed message. The runner hook and
 =ljos policy= call it. A hit in the Janet pack is one more warning.
 
 =ljos policy -- argv= prints the line, then the TCB verdict if the
@@ -51,7 +51,7 @@ A pack rule is tried on the whole line and on each command the line
 runs. The line splits on =&&=, =||=, =;=, =|= and =&= outside quotes,
 and leading =NAME=value= assignments and =sudo=, =env=, =time=, =nohup=
 come off, so =cd repo && git push= meets =git push*= and a commit message
-that names a command does not. A pattern that says =re:=, or carries
+mentioning a command does not. A pattern that says =re:=, or carries
 =\b=, =\s=, =\d=, =\w= or an alternation group, is a regular expression
 anchored at the command's start.
 

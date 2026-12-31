@@ -163,16 +163,16 @@ components:
 
 ## Overview
 
-**Creative North Star: "A field journal on a dark desk"**
+**Visual Direction: "A field journal on a dark desk"**
 
-The page is a night desk: warm dark ground, cream type, one gold rule. Serif headlines carry the claim. Sans carries the reading. Mono carries the specimen and the install lines. Density is a journal, not a dashboard. The pin mark sits behind the page at low opacity, below the nav so it never covers the search box, and does not compete with the claim.
+The page is a night desk: warm dark ground, cream type, one gold rule. Serif headings carry the claim. Sans carries the reading. Mono carries the specimen and the install lines. Density follows a journal layout rather than a dashboard. The pin mark sits behind the page at low opacity, below the nav so it never covers the search box, and does not compete with the claim.
 
 **Key Characteristics:**
 
 - Desk ground, cream text, gold used as a rule, a kicker, and the primary action.
 - Source Serif 4 for headings, Source Sans 3 for reading, IBM Plex Mono for commands.
 - One nav and one stylesheet across the landing page, the docs, and the handbook.
-- Flat panels. Depth is a 1px line, not a shadow.
+- Flat panels. Depth comes from a 1px line rather than a shadow.
 
 ## Colors
 
@@ -190,7 +190,7 @@ The palette is the custom properties in `site.css`. Gold is the only accent.
 - **Ink** (`#0b0b0a`): primary-button text and the crate-mark tiles.
 - **Ink 2** (`#12110f`): a slightly lifted ink, reserved.
 - **Cream** (`#f4f0e6`): headings, buttons' ghost text, and code.
-- **Cream 2** (`#e8e2d4`): the lead line when it is not the serif hero.
+- **Cream 2** (`#e8e2d4`): secondary lead line below the serif hero.
 - **Mute** (`#b9b3a6`): body copy, captions, footer.
 - **Mute 2** (`#aea89b`): small labels on the install bar and the specimen title.
 - **Panel** (`#3a3630`) and **Panel 2** (`#3f3c36`): specimen, install block, and cards.
@@ -209,7 +209,7 @@ The same page on paper: cream ground, ink type. Pages use role tokens (`--bg`, `
 - **Paper mute** (`#47423a`): body copy, 8.9:1. **Paper mute 2** (`#5c564b`): small labels, 6.5:1.
 - **Paper line** (`#ddd5c3`) and **Paper line 2** (`#c8bda5`): hairline borders.
 - The crate marks keep their ink tiles on paper; the timeline line runs behind them and shows only between icons.
-- `.impeccable/config.json` waives the detector's `cream-palette` rule, because this paper ground is the recorded light scheme.
+- `.impeccable/config.json` waives the detector's `cream-palette` rule (this paper ground is the recorded light scheme).
 
 ## Typography
 
@@ -224,7 +224,7 @@ The same page on paper: cream ground, ink type. Pages use role tokens (`--bg`, `
 - **Display** (600, `clamp(2.1rem, 5vw, 3.4rem)`, 1.08): the claim heading.
 - **Headline** (600, `clamp(1.45rem, 2.6vw, 1.9rem)`): section headings.
 - **Body** (400, 1.0625rem, 1.7, tracking 0.008em): reading text, measure 66ch.
-- **Label** (600, 0.95rem, serif, no tracking): the line above a heading. It is a sentence, not a chip.
+- **Label** (600, 0.95rem, serif, no tracking): the line above a heading; renders as a sentence rather than a chip.
 - **Mono** (400, 0.86rem, 1.55): install lines and the sitting specimen.
 - **Terminal recording:** the asciinema player sets the same mono face, and waits for it before it sizes its grid.
 
@@ -236,7 +236,7 @@ The page is a centered column: `min(72rem, calc(100% - 2.5rem))` on the landing,
 
 ## Elevation & Depth
 
-The system is flat. Panels sit one step above the desk with a 1px line. The pin is a fixed watermark, not a layer the reader clicks.
+The system is flat. Panels sit one step above the desk with a 1px line. The pin acts as a non-interactive fixed watermark.
 
 ### Named Rules
 

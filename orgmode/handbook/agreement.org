@@ -6,7 +6,7 @@
 
 =ljos vote ID --for OPTION= records a ballot. One ballot per identity; =--as NAME= casts as a persona. A recast replaces. A missing identity is no.
 
-=ljos consensus ID= is the seat verb: the model crate, then the tracker, both under the trust rows the pack holds that apply to the issue's topic and every persona's anchor. The model is DeGroot / Friedkin–Johnsen, or bounded confidence when the issue is tagged =broad=, or the Seldon ODE when =--seldon= and =seldon= are on PATH. Every outcome says how the group split, in polarization and disagreement; a count says only who won.
+=ljos consensus ID= is the seat verb: the model crate, then the tracker, both under the trust rows the pack stores that apply to the issue's topic and every persona's anchor. The model is DeGroot / Friedkin-Johnsen, or bounded confidence when the issue is tagged =broad=, or the Seldon ODE when =--seldon= and =seldon= are on PATH. Every outcome says how the group split, in polarization and disagreement; a count says only who won.
 
 On a hard question add a forecast beside the ballot, =ljos predict ID --expect OPTION=; with two or more forecasts the settle also names the surprisingly popular answer, the option whose actual share most exceeds its forecast, and shows each voter's standing from the rows.
 

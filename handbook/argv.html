@@ -81,7 +81,7 @@ indynull, HaoZeke). A Janet pack can add rules after that verdict:
 <p>
 <code>ljos-policyd check -- argv</code> is the TCB when the binary is on <code>PATH</code>
 (or <code>POLICYD_BIN</code>). It prints <code>allow</code>, and the rule with one warning when
-a rule matches. <code>capnp</code> writes the packed message. The harness hook and
+a rule matches. <code>capnp</code> writes the packed message. The runner hook and
 <code>ljos policy</code> call it. A hit in the Janet pack is one more warning.
 </p>
 
@@ -121,7 +121,7 @@ A pack rule is tried on the whole line and on each command the line
 runs. The line splits on <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, <code>|</code> and <code>&amp;</code> outside quotes,
 and leading <code>NAME=value</code> assignments and <code>sudo</code>, <code>env</code>, <code>time</code>, <code>nohup</code>
 come off, so <code>cd repo &amp;&amp; git push</code> meets <code>git push*</code> and a commit message
-that names a command does not. A pattern that says <code>re:</code>, or carries
+mentioning a command does not. A pattern that says <code>re:</code>, or carries
 <code>\b</code>, <code>\s</code>, <code>\d</code>, <code>\w</code> or an alternation group, is a regular expression
 anchored at the command's start.
 </p>

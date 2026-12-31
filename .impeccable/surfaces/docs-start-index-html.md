@@ -9,4 +9,4 @@ related_targets: []
 
 mode: read
 
-The visitor reads the first write. The title is “First write”. The same brand nav and `site.css` frame the page. The page does not restyle the claim.
+The visitor reads the first write. The title is "First write". The same brand nav and `site.css` frame the page. The page does not restyle the claim.
