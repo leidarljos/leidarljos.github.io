@@ -7,8 +7,12 @@
   <meta name="description" content="ljos writes one claim, then searches that claim back. At session end it keeps up to five sentences from the transcript.">
   <link rel="canonical" href="https://leidarljos.github.io/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="color-scheme" content="dark light">
+  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Markdown summary">
+  <link rel="service-doc" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent Skills">
+  <script defer src="/leidarljos-webmcp.js"></script>
   <script>try{var t=localStorage._theme;if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="/site.css">
   <script defer src="/theme.js"></script>
@@ -350,7 +354,7 @@ ljos search fuse</pre>
       // Phones get the same script recorded at 52 columns, so the text stays readable.
       var narrow = window.matchMedia("(max-width: 640px)").matches;
       // The player sizes its grid from the font, so wait for the specimen face first.
-      var mono = '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      var mono = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
       function make() {
         el.textContent = "";
         AsciinemaPlayer.create(narrow ? "/demo/ljos-demo-narrow.cast" : "/demo/ljos-demo.cast", el, {
@@ -358,7 +362,7 @@ ljos search fuse</pre>
           theme: "ljos", poster: "npt:0:28", preload: true, terminalFontFamily: mono
         });
       }
-      if (document.fonts && document.fonts.load) document.fonts.load('400 1em "IBM Plex Mono"').then(make, make);
+      if (document.fonts && document.fonts.load) document.fonts.load('400 1em "JetBrains Mono"').then(make, make);
       else make();
     })();
   </script>

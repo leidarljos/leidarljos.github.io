@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "leidarljos",
+      "type": "skill-md",
+      "description": "Navigate the leidarljos agent memory, tracker, deed, claim, consensus, and policy crate ecosystem and handbook.",
+      "url": "https://leidarljos.github.io/.well-known/agent-skills/leidarljos/SKILL.md",
+      "digest": "sha256:e40be9ca4b916bb7ab15b1c049692fa7e12c8ab2c08d10f65c0d337da62a52b1"
+    }
+  ]
+}
